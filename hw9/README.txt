@@ -118,3 +118,15 @@ audit/final_requirements_audit.json: partial completion and outstanding work.
 These are development purchase-prediction results, not profitability or asset
 suitability. No fresh team discussion, student participation, official test
 performance or completed HW9 LLM experiment is asserted.
+
+PDF AND SOURCE SNAPSHOT
+The English evidence-limited draft has five main pages plus references.
+Rebuild with Python and hw9/report_requirements.txt installed:
+python hw9/src/build_report.py
+Source snapshot repository: hw9/code_release; its local commit is recorded in
+hw9/release_metadata.json. It is not published to the team GitHub.
+The private reproducibility ZIP contains exact data/results and saved HW8
+responses but omits model weights; download the pinned checkpoint with
+src/download_model.py if restoring on another machine.
+Personal check: preserve your completed answer separately before rerunning
+the analyzer, which regenerates the worksheet.

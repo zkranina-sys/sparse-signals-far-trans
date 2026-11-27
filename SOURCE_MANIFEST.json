@@ -28,7 +28,9 @@
   "instructor_repo/project/far-trans-llm/ranker.py": "7c6b81794f7da10aab053074d86525b63d64aef10a08ff54ff5b6b8fa5de9f24",
   "hw9/run_experiment.py": "9192d828ba942d5be5fcfa12590c107646330c1f7fbaa57cfef194591b3c0a51",
   "hw9/protocol_frozen.json": "2c40382f2a02810f3b5552b241f57ab2773598a3d93ed92a121d0890efaa81df",
-  "hw9/README.txt": "77633da1d12bd59e9a4e16418e401e1ee5654b9bac7faf900e87e5989b3b47ff",
+  "hw9/README.txt": "f0d3c1130fb1584e266d30417c08c69a3a58498b257ba2ffb43bc36cb81457d2",
   "requirements.lock.txt": "528ade337bae8e138d020b7e9bc67a19e4b4d38f791a517e08c7dc55490b349a",
-  "source/instructions/homework3.md": "c6d9fa3cfc78e93088a400a0dc11c9186d4a22a5c47453d6b72bfd02390e4803"
+  "source/instructions/homework3.md": "c6d9fa3cfc78e93088a400a0dc11c9186d4a22a5c47453d6b72bfd02390e4803",
+  "hw9/report_requirements.txt": "855cbac83c6049abc6ef841a9029db807ebc45a0234b1d89cd90085c5bef2364",
+  "hw9/src/package_submission.py": "8f4a21c0a2f8923bd39c8ddc4cd6e368f48357a0ad164419310ebf2d92188e88"
 }
