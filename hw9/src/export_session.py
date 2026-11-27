@@ -121,6 +121,13 @@ def context_provenance(workspace):
         "hw9/audit/missing_package_search.md", "hw9/audit/prior_results_audit.md",
         "hw9/audit/reproduction.json", "hw9/audit/reproduction.md",
         "hw9/audit/instructor_adapter.md",
+        "hw9/audit/lectures_7_9_alignment.md",
+        "hw9/audit/lecture_extracts/source_manifest.json",
+        "hw9/audit/student_confirmation.json",
+        "hw9/audit/resource_continuation.json", "hw9/resume_experiment.py",
+        "hw9/src/resource_chunk.py",
+        "hw9/audit/resilient_runtime_amendment.json", "hw9/audit/infrastructure_failures.jsonl",
+        "hw9/audit/execution_deadline.json",
     ]
     result = []
     for relative in recovered:
@@ -145,7 +152,11 @@ def context_provenance(workspace):
                                    "An older Session 1 report_draft.md is not the requested HW9 draft.",
             "plan_status": "HW9 protocol reconstructed from available sources; exact agreement "
                            "with the unavailable original package is not claimed.",
-            "current_student_personal_verification": "No new HW9 student check established by export."}
+            "current_student_personal_verification": (
+                "The exact user-supplied U30 original_text_cbf ID/DCG/IDCG/nDCG answer is preserved in "
+                "hw9/audit/student_confirmation.json. No student LLM/prompt/all-user check is claimed."
+                if (workspace / "hw9/audit/student_confirmation.json").is_file() else
+                "No new HW9 student check established by export.")}
 
 
 def main():
@@ -187,6 +198,8 @@ def main():
                       workspace / "hw9/audit/missing_package_search.json",
                       workspace / "hw9/audit/missing_package_search.md",
                       workspace / "hw9/audit/prior_results_audit.md",
+                      workspace / "hw9/audit/lectures_7_9_alignment.md",
+                      workspace / "hw9/audit/lecture_extracts/source_manifest.json",
                       workspace / "source/instructions/homework3.md",
                       workspace / "source/starter.py",
                       workspace / "src/history_encoder.py",
@@ -194,7 +207,17 @@ def main():
                       workspace / "instructor_repo/project/far-trans-llm/data_adapter.py",
                       workspace / "instructor_repo/project/far-trans-llm/runtime.py",
                       workspace / "hw9/run_experiment.py"]
-    artifact_paths += sorted((workspace / "hw9/src").glob("*.py")) + args.include
+    artifact_paths += sorted((workspace / "hw9/src").glob("*.py"))
+    artifact_paths += sorted((workspace / "hw9/source_versions").glob("*.py"))
+    artifact_paths += sorted((workspace / "hw9").glob("*.py")) + args.include
+    if (workspace / "hw9/audit/student_confirmation.json").is_file():
+        artifact_paths.append(workspace / "hw9/audit/student_confirmation.json")
+    for relative in ("hw9/resume_experiment.py", "hw9/audit/resource_continuation.json",
+                     "hw9/audit/resilient_runtime_amendment.json", "hw9/audit/infrastructure_failures.jsonl"):
+        if (workspace / relative).is_file():
+            artifact_paths.append(workspace / relative)
+    if (workspace / "hw9/audit/execution_deadline.json").is_file():
+        artifact_paths.append(workspace / "hw9/audit/execution_deadline.json")
     artifacts = []
     for path in artifact_paths:
         path = path.resolve()
@@ -223,7 +246,7 @@ def main():
                               "unreadable_headers": header_errors},
                 "native_logs": records, "workspace_artifacts": artifacts,
                 "context_provenance": context_provenance(workspace),
-                "limitations": ["Snapshot is not a claim of a complete experiment or student verification.",
+                "limitations": ["Snapshot byte verification alone does not establish experimental completion or personal student work; see the specific evidence and scope in context_provenance.",
                                 "Imported ChatGPT context is preserved as received in the native root log; "
                                 "no unavailable original conversation history is reconstructed.",
                                 "The ZIP is a private local deliverable; no public upload performed."]}
@@ -240,7 +263,7 @@ def main():
         "Cutoff: each file ends at its recorded read time. Events after export\n"
         "starts can fall outside the snapshot, including the final assistant reply.\n"
         "This unavoidable self-export cutoff is explicit rather than fabricated.\n"
-        "No new student personal check or complete HW9 benchmark is implied.\n"
+        "Student-check scope and experiment status require their specific supporting evidence.\n"
     ).encode("utf-8")
     try:
         with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:

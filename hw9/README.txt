@@ -1,132 +1,126 @@
+COMPLETED DEVELOPMENT COMPARISONS (with disclosed failures)
+All500 users retained;62 nonempty. Main .03422574252692663; no-attribute ablation .03225811676059308; provided Encoder .03606780560765302; matched original-text control .0368893908854671. Main:152valid,2invalid-output,6infrastructure fallback. Ablation:156valid,0invalid-output,4infrastructure fallback. Teacher:280unique real prompts,767 assets,0format-invalid asset outputs. Student personally confirmed ONLY U30 original-text control IDs and DCG/IDCG/nDCG. No claim of profitability, significance or broad superiority.
+
+CURRENT RESULTS: hw9/analysis_completed
+Run full audit: python hw9/src/analyze_results.py --output-dir /tmp/hw9-analysis-new
+Historical status text below records earlier stages; see the current completed summary for final status.
+
 Maria Kodzaeva | Sparse Signals | HW9 / Homework 3 / Session 3
+DEADLINE CODE EDITION - actual final data status is analysis/summary.json.
 
-STATUS
-This is a partially executed development experiment. Actual dev500 runs:
-- Four supplied classical baselines: Popularity, CBF, Latest buy, Latest buy or sell.
-- Uniform and square-root history-weight controls.
-- Instructor masked original-text TF-IDF CBF control (no model or generated view).
+WHAT IS REAL
+The frozen 500-user classical benchmark and the attributes-informed history
+method were executed. Main nDCG@10: 0.0342 all users and
+0.2760 for 62 users with future purchases. Its 160-user
+intervention group has152 valid weight outputs, 2 invalid-output count fallbacks
+and 6 receipt-backed infrastructure count fallbacks; 340 other users keep counts.
+Raw output/tokens/per-call time for infrastructure failures are null, not
+invented. All 500 users remain in the evaluation. All four supplied classical
+outputs are unchanged across the evaluated methods.
 
-NOT RUN on dev500: Qwen history weights with attributes, its no-attributes
-prompt ablation, and the instructor original+generated-text LLM Encoder.
-Their predictions, metrics, failed-output counts and inference runtimes are
-unavailable. Prompt preparation and old saved-response replay are not new model
-execution. Uniform/sqrt controls do not substitute for the attribute ablation.
+The no-attributes condition and provided LLM Encoder have separate actual
+completion states. Read the deadline PDF and analysis/summary.json after the
+14:51UTC execution cutoff; do not infer a completed comparison from this code
+snapshot. If the instructor Encoder is unfinished, its nDCG and full-comparison
+claims remain unavailable and delivery is explicitly partial. The original-text
+TF-IDF matched control was actually measured without a model.
 
-The user declined the model launch outside the restricted process; it was not
-retried. Ordinary process checks report MPS built but unavailable and CUDA
-unavailable. The loader disables CPU fallback. Complete hash-matched local
-model files do not establish that new inference completed.
+The student supplied U30 original_text_cbf ID matching and hand calculation:
+relevant rank 1; DCG 1; IDCG 1.6309 for two unique future assets; nDCG 0.6131.
+audit/student_confirmation.json preserves her exact answer and message source.
+This verifies that control example only, not LLM prompts/code/all-user results.
+Execution and full-data audits are AI-agent work. No new team discussion or
+public GitHub publication is asserted.
+
+PROTOCOL AND LIMITATIONS
+Historical warm users in unchanged sha256(42:uid) order, first 500. Cutoff
+2021-06-01; end-exclusive2021-07-01; repeat purchases allowed; Top10 over 767
+as-of eligible assets. candidate-count 50 is a retained starter setting, not a
+reranking restriction. Primary nDCG counts empty truth as zero. Actual cohort:
+500 users/62 nonempty; historical 4+ subgroup 160/48 nonempty.
+
+The main prompt sees full retained past Buy counts and five categorical fields,
+with local Hxx labels. Direct asset/customer names, ISINs, profiles, candidates
+and future outcomes are not model inputs. The ablation hides only prompt
+attribute values as unknown; counts/labels/order/full history and downstream
+scoring attributes stay fixed. Positive finite complete JSON is required;
+invalid text falls back to counts without repair or dropping users.
 
 hw9_working_package.zip, the HW9 report_draft.md and pilot_weight_diagnostics.csv
-were unavailable after search. protocol_frozen.json explicitly reconstructs a
-500-user development protocol; exact agreement with the missing plan is not
-claimed. It includes the old teaching100 and is not a new holdout or official
-final benchmark. All execution/checks here are AI-agent work; personal student
-HW9 verification remains PENDING.
+were unavailable; the user acknowledged that they may not exist. The protocol
+was reconstructed from real HW7-8/teacher materials and frozen before dev500
+comparisons. Exact agreement with the missing package is not claimed. dev500
+includes the old teaching100, not a fresh holdout or official final benchmark.
+All 5,000 old100 predictions/500 per-user metrics reproduced exactly; 37 genuine
+fresh model texts/weights also matched HW8. This does not establish statistical
+robustness or investment suitability/profit.
 
-ACTUAL PROTOCOL
-Historical warm users in unchanged starter sha256(42:uid) order, first 500;
-cutoff 2021-06-01; end-exclusive 2021-07-01; repeat purchases allowed; Top10 over
-767 eligible assets; candidate-count 50 retained. Primary nDCG counts empty
-truth as zero. Also report nonempty-truth nDCG and its denominator.
-Actual counts: 500 total/62 nonempty; history 4+ subgroup 160/48 nonempty.
-The main intervention applies only to history 4+ and preserves counts elsewhere.
-Its planned ablation hides only prompt attribute values; counts, labels, order,
-full history and downstream scoring attributes remain unchanged.
+RUNTIME AMENDMENTS - ALL ATTEMPTS PRESERVED
+Original MPS attempts failed on long inputs; a query-chunk resource preflight
+returned no response and is not used by the canonical method. The original
+46 captured outputs were reused only on exact request/cache matches.
+weight_resilient.py keeps model/prompt/scorer unchanged and adds GENERATION_BEGIN
+markers plus the receipt-backed infrastructure journal. Only an actually failed
+request may get count identity, with no fake JSON/cache or measured generation
+cost. Each condition needs its own failure evidence. Controlled chunk exit 75
+and deadline exit 76 are not infrastructure/model-output failures. The execution
+safety cap was explicitly raised 5 to 8 after an actual stop, before aggregate
+LLM metrics; cap5 code/amendment and predeadline wrapper copies are retained.
 
-REQUIREMENTS
-Run commands from the repository root, one level above hw9/.
-Classical runs, saved-response replay and analysis need only Python >=3.10 and
-the standard library. This machine's system python3 is 3.9.6; the existing
-.venv/bin/python is 3.12.14. Inference additionally needs the root pinned
-requirements.lock.txt (tested torch 2.11.0, transformers 4.57.6) and working MPS.
+Processes stop before starting more than 16 new model calls and clear unused
+MPS allocator memory. Generation timings include cleanup; deduplicate saved
+source-generation cost across cache events and label whole-attempt scope
+separately, including failed attempts and model-loading/restart overhead.
+The actual deadline guard is audit/execution_deadline.json: no new model calls
+after 2026-11-27 14:51UTC; requested delivery 14:58:39UTC. No automatic model
+continuation after delivery is authorized. Later continuation requires a new
+user decision and a separately documented deadline update.
 
-Required local data: data/FAR-Trans/{transactions.csv,asset_information.csv,
-customer_information.csv,close_prices.csv}. All four hashes match protocol.
-Public source: https://researchdata.gla.ac.uk/1658/1/FAR-Trans.zip
-CC BY4.0; acknowledge Sanz-Cruzado, Droukas and McCreadie (2024).
-Unchanged source/starter.py: dryjins/RecSys-LLMs commit
-799e54c0493cf7e2b014152548ae5c18ee24a8f5.
+REQUIREMENTS / COMMANDS (run from repository root)
+Python >=3.10 for classical runs, response replay and analysis. Here the system
+python3 is 3.9.6; existing .venv/bin/python is 3.12.14. Inference also needs root
+requirements.lock.txt (tested torch 2.11.0, transformers 4.57.6), actual MPS and
+the pinned local Qwen snapshot. CPU fallback/model substitution is disabled.
+For a fresh source checkout: python3.12 -m venv .venv, then install the root
+requirements.lock.txt with .venv/bin/python -m pip install -r requirements.lock.txt.
+PDF dependencies are in hw9/report_requirements.txt.
 
-Model: Qwen/Qwen2.5-3B-Instruct, revision
-aa8e72537993ba99e69dfaafa59ed015b17504d1.
-Local snapshot: .cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/
-snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1
-All 11 recorded files including both weight shards match prior SHA-256 values.
-Local-files-only, no remote code, MPS float16, seed 42, greedy decoding;
-max_new_tokens 512 for history weights and 160 for instructor paraphrases.
-No training, teacher API or silent model substitution.
+Data: data/FAR-Trans/{transactions.csv,asset_information.csv,
+customer_information.csv,close_prices.csv}. All hashes match protocol.
+Public CC BY4.0 source: https://researchdata.gla.ac.uk/1658/1/FAR-Trans.zip
+Credit Sanz-Cruzado, Droukas and McCreadie (2024). Model:
+Qwen/Qwen2.5-3B-Instruct, revision aa8e72537993ba99e69dfaafa59ed015b17504d1.
+All 11 recorded local files including both shards match prior hashes.
+MPS float16, seed 42, greedy; max_new_tokens 512 (history) /160 (instructor).
+Local files only, trust_remote_code=False, no training or external teacher API.
 
-GENUINE COMMANDS
-Use fresh folders for independent runs; preserve retained outputs/receipts.
-
-1. HW8 saved-response replay (executed here under reproduction/hw8_replay):
-.venv/bin/python -S reproduce.py --output-dir /tmp/hw8-replay-new
-
-Replays real saved HW8 responses. All 5,000 rankings/500 per-user metrics,
-contexts and protocol matched exactly. It does not regenerate Qwen text.
-
-2. Actual model-free dev500 workflow (successfully executed):
+Actual model-free preparation command (completed):
 .venv/bin/python hw9/run_experiment.py --prepare-only
 
-Runs/reuses baseline, uniform, sqrt and instructor prompt preparation. Never
-loads a model. Successful existing receipt labels are skipped. Failed receipts
-are preserved; changed runs require new labels/folders. Do not alter frozen
-code/settings and present skipped results as a new experiment.
+Actual resilient inference/evaluation controller (deadline guard applies):
+.venv/bin/python hw9/continue_resilient.py
 
-Independent fresh classical run:
-PYTHONHASHSEED=0 .venv/bin/python -S source/starter.py run --data-dir data/FAR-Trans --output-dir /tmp/hw9-dev500-fresh --cutoff 2021-06-01 --horizon-days 30 --max-users 500 --cohort warm --candidate-count 50
+Model-free replay of the completed main from saved genuine/fallback weights:
+PYTHONHASHSEED=0 .venv/bin/python -S source/starter.py run --data-dir data/FAR-Trans --output-dir /tmp/hw9-main-replay-new --cutoff 2021-06-01 --horizon-days 30 --max-users 500 --cohort warm --candidate-count 50 --stage encoder --responses hw9/outputs/attributes_inference/responses.jsonl --on-invalid error
 
-3. Original-text control only (executed once with its default output path):
-.venv/bin/python -S hw9/src/original_text_control.py --output-dir /tmp/hw9-original-text-new
-
-Imports the instructor's unchanged TF-IDF/history scoring functions; uses the
-same five masked as-of attributes and full universe. No generated text/model.
-
-4. Independent partial analysis of actual available runs:
+Use fresh output folders. Replay does not regenerate model text. For a completed
+ablation, use its no_attributes_inference/responses.jsonl with the same settings.
+Independent available-results analysis (no model calls):
 .venv/bin/python -S hw9/src/analyze_results.py --allow-partial --output-dir /tmp/hw9-analysis-new
 
-Reports absent model runs as incomplete; no substituted or synthetic predictions.
-
-The full pipeline entrypoint is .venv/bin/python hw9/run_experiment.py.
-It is documented for a future permitted MPS environment only. It was not run
-after the declined launch and no model/GPU retry is requested by this README.
-
-EVIDENCE MAP
-protocol_frozen.json: declared conditions/source hashes; outputs/*/protocol.json:
-actual cohort, eligible universe, data hashes and complete protocol hash.
-logs/: exact subprocess commands, stdout/stderr, exit codes and measured
-whole-process timing. Classical timing covers the multi-method process, not
-invented per-method times. Original-text control copies classical rankings.
-outputs/: genuine predictions/per-user scores/exact metrics; instructor/
-contains preparation artifacts only. No unexecuted method outcome is claimed.
-src/weight_experiment.py: actual inference, full masked history validation,
-exact cache records and logged count fallback for invalid model text.
-src/instructor_comparison.py: unchanged provided TF-IDF/view/scoring math with
-disclosed five-attribute masking, Qwen2.5 and MPS adaptation; not trained LLM-Rec.
-analysis/{summary.json,results_table.csv,error_analysis.json}: measured results
-and real non-LLM failure/no-change cases. No LLM effect can yet be analyzed.
-analysis/manual_check.md: U30 actual Top10/truth, DCG 1, IDCG 1.630929753571,
-nDCG 0.613147192765. Student must match IDs, recalculate and explain the result
-herself, then confirm; until then personal HW9 verification stays PENDING.
-audit/reproduction.json: old replay, independent raw-data nDCG/data/model hashes.
-audit/weight_checks.json: no-model masking/ablation/validation/scorer checks.
-audit/dev500_independent.json: independent frozen source, historical cohort,
-raw truth, four-classical identity and nDCG audit.
-audit/final_requirements_audit.json: partial completion and outstanding work.
-
-These are development purchase-prediction results, not profitability or asset
-suitability. No fresh team discussion, student participation, official test
-performance or completed HW9 LLM experiment is asserted.
-
-PDF AND SOURCE SNAPSHOT
-The English evidence-limited draft has five main pages plus references.
-Rebuild with Python and hw9/report_requirements.txt installed:
-python hw9/src/build_report.py
-Source snapshot repository: hw9/code_release; its local commit is recorded in
-hw9/release_metadata.json. It is not published to the team GitHub.
-The private reproducibility ZIP contains exact data/results and saved HW8
-responses but omits model weights; download the pinned checkpoint with
-src/download_model.py if restoring on another machine.
-Personal check: preserve your completed answer separately before rerunning
-the analyzer, which regenerates the worksheet.
+EVIDENCE / PRIVATE PACKAGE
+protocol_frozen.json and outputs/*/protocol.json: conditions/users/universe/
+data hashes. logs/: commands, stdout/stderr, exit codes and actual process times.
+outputs/: actual predictions, per-user values, exact metrics and raw responses.
+outputs_versions/, analysis_versions/, source_versions/ and resume_archive/:
+historical stages; do not relabel them as completed current outcomes.
+audit/resilient_runtime_amendment*.json and infrastructure_failures.jsonl:
+actual failure policy/source versions/request evidence. analysis/: measured
+tables, paired results and error/no-change mechanisms; unfinished teacher
+metrics stay absent. manual_check_control_confirmation.md records the accepted
+control calculation; older PENDING worksheets are preserved historically.
+audit/fresh_hw8_final_subset.json and reproduction.json: reproduction checks.
+audit/final_requirements_audit.json and deadline integrity receipt: actual
+completion/remaining work. The private reproducibility ZIP supplies raw data,
+responses and logs; the code-only Git bundle deliberately omits user-level data
+and model weights. Native AI-session bytes are exported separately unchanged.
