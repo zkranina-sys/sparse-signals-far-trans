@@ -21,6 +21,7 @@ def selected():
                 add(path)
     for name in ['README.txt', 'requirements.lock.txt', 'reproduce.py']:
         add(ROOT / name)
+    add(ROOT / 'source/.gitignore')
     for name in ['transactions.csv','asset_information.csv','customer_information.csv','close_prices.csv','README.txt']:
         add(ROOT / 'data/FAR-Trans' / name)
     for directory in ['baseline','change','uniform','sqrt','llm_full','llm_pilot']:
