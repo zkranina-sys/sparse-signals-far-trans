@@ -174,7 +174,8 @@ def phase_attempts(summary, condition):
             raise ValueError("Overlapping subprocess scopes: " + previous[2] + ", " + current[2])
     return {"receipts": [value[3] for value in found], "count": len(found),
             "seconds": math.fsum(value[3]["whole_process_seconds"] for value in found) if found else None,
-            "failed": [value[3] for value in found if value[3].get("exit_code") not in (0, 75)]}
+            "failed": [value[3] for value in found if value[3].get("exit_code") not in (0, 75, 76)],
+            "deadline_stops": [value[3] for value in found if value[3].get("exit_code") == 76]}
 
 
 def saved_generation_cost(summary, condition):
@@ -468,7 +469,7 @@ def build_story(args, summary, errors, manifests, teacher, complete):
                             for condition, row in failed[:5])
         s.append(para(f"Measured failed subprocesses (included in attempt wall): {e(details)}. " +
                       (f"There are {len(failed)} failures in total; full receipts retain the rest. " if len(failed)>5 else "") +
-                      "A separate query-chunk preflight exited 137 without a captured response; its elapsed cost was not recorded and no query-chunk response is used.", "Small9"))
+                      "One controlled deadline stop (exit 76) is counted in wall time, not as an infrastructure failure. A separate query-chunk preflight exited 137 without a captured response; its elapsed cost was not recorded and no query-chunk response is used.", "Small9"))
     teacher = teacher or {}
     s.append(para(f"Separate recommendation evaluations: attributes {phase('attributes_evaluation')} s, hidden {phase('no_attributes_evaluation')} s. Four-classical whole process: {phase('dev500_baselines')} s; uniform/square-root {phase('uniform_evaluation')} / {phase('sqrt_evaluation')} s; original-text control {phase('original_text_control')} s. Teacher final-process preparation/load/features/scoring are {seconds(teacher.get('preparation_seconds'))}/{seconds(teacher.get('backend_load_seconds'))}/{seconds(teacher.get('feature_seconds'))}/{seconds(teacher.get('scoring_seconds'))} s. Teacher attempt wall includes its preparation, generation and scoring, unlike weight inference-only process wall. Monetary and energy cost were not measured.", "Small9"))
     rows = [["Weight condition", "Valid", "Invalid JSON/weights", "Infrastructure", "Changed Top-10"]]
