@@ -1,0 +1,28 @@
+{
+  "frozen_at_utc": "2026-11-27T12:36:39.956316+00:00",
+  "max_users": 500,
+  "selection": "unchanged starter warm deterministic sha256(42:uid) order; first 500",
+  "cutoff": "2021-06-01",
+  "horizon_days": 30,
+  "repeat_allowed": true,
+  "candidate_count": 50,
+  "primary_metric": "all-user mean nDCG@10 including empty truth as zero",
+  "history_intervention": "4+ distinct retained historical Buy assets; count identity elsewhere",
+  "main": "unchanged HW8 five-attribute masked history relative-weight prompt",
+  "ablation": "only attribute values hidden as unknown in same prompt; scoring retains attributes",
+  "decoding": "pinned Qwen2.5-3B-Instruct, MPS float16, seed42 greedy512; instructor160",
+  "student_check_selection": "first nonempty-truth 4+ user in frozen cohort order; descriptive check only",
+  "limitations": [
+    "Original hw9_working_package.zip, HW9 report_draft.md and pilot_weight_diagnostics.csv unavailable after search; protocol reconstructed, not claimed identical to missing agreed plan.",
+    "Development cohort includes prior teaching100; not a new holdout or official final evaluation.",
+    "No student personal HW9 verification yet; all execution/checks are agent work."
+  ],
+  "source_sha256": {
+    "source/starter.py": "c19b21adeb824737d09835fb5b8818e2d310fee83e5af909eaf8897ea1705b24",
+    "src/history_encoder.py": "093f92b2828c5d4b19e24af9e05d10c9502f5657028bab53dd5a45156ee212b9",
+    "hw9/src/weight_experiment.py": "3c000003a6ba09fb8cdbcbfe892385596502acbd4d2e9b34b2f5bac20517c41a",
+    "hw9/src/instructor_comparison.py": "98c248614eca79ae8ed90a0eb0ee64110298412982ecb7a47d1867fcd33ca71c",
+    "instructor_repo/project/far-trans-llm/encoder.py": "abfc9c9d4f65ede71cbc30d1d13594e33dd27d276103d4577db40809fa90aedd",
+    "hw9/run_experiment.py": "9192d828ba942d5be5fcfa12590c107646330c1f7fbaa57cfef194591b3c0a51"
+  }
+}
