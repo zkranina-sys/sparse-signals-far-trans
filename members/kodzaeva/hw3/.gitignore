@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+raw/
+private_evidence/
+source/data/
+source/outputs/
+source/logs/
+source/audit/
+source/hw9/outputs*/
+source/hw9/logs/
+source/hw9/analysis*/
+source/hw9/audit/*.json
+source/hw9/audit/*.jsonl
+source/hw9/audit/*.md

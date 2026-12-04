@@ -1,0 +1,45 @@
+{
+  "kind": "Late report provenance and personal-verification follow-up; assembled 2026-12-04",
+  "experimental_code_commit": "fa1cdd29e6cea125e7fd84f5300a99b3f39d453a",
+  "report": {
+    "path": "reports/Maria_Kodzaeva_homework9_report_final.pdf",
+    "bytes": 39628,
+    "sha256": "7f448913e6e24a6466d63501a5c99f7d3a767d04dea4bb46457e7917c5d8ea2f",
+    "revision": "Late completed report from 27 November 2026, after 19:11 MSK",
+    "byte_identical_archive_member": "Работы команды/Maria_Kodzaeva_homework9_report_completed_without evaluation.pdf",
+    "full_named_final_pdf_byte_identical": true
+  },
+  "source_results_archive": {
+    "filename": "Maria_Kodzaeva_homework9_reproducibility_completed.zip",
+    "sha256": "a14c75bdd0a05bb22b8671f0fbb5e8eb4b903760b50233ba99fa1564cb6dbc42",
+    "same_bytes_as_uploaded_to_late_chat": true,
+    "embedded_pdf": "Earlier completed revision (SHA256 0c98b732c9114ebfc7ad9c13be7b5f26a21a5b98ba6ea31777a5de67a4133b08), superseded by the separately pinned late report."
+  },
+  "personal_verification": {
+    "prior_original_record": "U30 original-text control; original student_confirmation.json remains unchanged in private evidence",
+    "followup_case": "U127 attributes versus count-CBF",
+    "calculation_supplied_at_MSK": "2026-11-27T19:10:10.822000+03:00",
+    "independence_self_confirmed_at_MSK": "2026-11-27T19:11:25.624000+03:00",
+    "evidence": "Authentic user-role follow-up and explicit independence self-confirmation were retrieved from the 27 November ChatGPT chat; exact private extract retained locally.",
+    "calculation_message_sha256": "2dcfd7eee17b15e3bc391e19dce47221fc32ac2fad38ca10cd971ce0c2fd3207",
+    "confirmation_message_sha256": "1bdbaccae2d980cd08f8fdbb0da495610ad27d4e56829e59a87619649ed51366",
+    "checked_arithmetic": {
+      "relevant_rank_cbf": 3,
+      "relevant_rank_attributes": 1,
+      "ground_truth_assets": 2,
+      "dcg_cbf": 0.5,
+      "dcg_attributes": 1.0,
+      "idcg": 1.6309297535714575,
+      "ndcg_cbf": 0.3065735963827292,
+      "ndcg_attributes": 0.6131471927654584
+    },
+    "scope": "Student-supplied manual example and self-confirmation. Implementation, execution and aggregate auditing used AI assistance; this does not assert personal verification of the whole pipeline."
+  },
+  "publication": {
+    "layout": "members/kodzaeva/hw3/source contains the unchanged source tree from the experimental commit",
+    "import": "New merge commit keeps both the team main base and experimental commit reachable as parents; no backdating.",
+    "team_main_base": "8c68e0fcb70090304756a6212d9c019fa05aba54",
+    "excluded": "Raw datasets, customer-level predictions/metrics, LLM raw responses/caches, logs, model weights and private conversation extracts"
+  },
+  "later_review": "The review performed on 2026-12-04 recomputes saved artifacts only. It is separate from the historical 27 November report and does not imply any new LLM inference or final evaluation."
+}

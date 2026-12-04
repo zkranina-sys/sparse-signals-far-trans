@@ -1,0 +1,403 @@
+{
+  "kind": "Completed HW9 development H500; not official final evaluation",
+  "code_commit": "fa1cdd29e6cea125e7fd84f5300a99b3f39d453a",
+  "protocol": {
+    "protocol_hash": "c8b213919566a2c5717d2583d29d14f4c7c2c1c06fedfc4b258df81e0fe155db",
+    "cutoff": "2021-06-01",
+    "end_exclusive": "2021-07-01",
+    "users": 500,
+    "nonempty_users": 62,
+    "empty_truth_score": 0,
+    "eligible_assets": 767,
+    "repeat_allowed": true,
+    "selection": "first 500 warm users in unchanged sha256(42:uid) order",
+    "intervention_4plus_users": 160,
+    "intervention_4plus_nonempty_users": 48,
+    "counts_identity_other_users": 340,
+    "limitations": "Includes the previous teaching100 cohort; not a fresh holdout."
+  },
+  "metrics": {
+    "popularity": {
+      "all": 0.031009900307155794,
+      "nonempty": 0.25007984118674026,
+      "users": 500,
+      "nonempty_users": 62
+    },
+    "cbf": {
+      "all": 0.03225811676059308,
+      "nonempty": 0.26014610290800866,
+      "users": 500,
+      "nonempty_users": 62
+    },
+    "latest_buy": {
+      "all": 0.049486358280213895,
+      "nonempty": 0.39908353451785394,
+      "users": 500,
+      "nonempty_users": 62
+    },
+    "latest_buy_or_sell": {
+      "all": 0.050318457086664124,
+      "nonempty": 0.40579400876342037,
+      "users": 500,
+      "nonempty_users": 62
+    },
+    "history_attributes": {
+      "all": 0.03422574252692663,
+      "nonempty": 0.2760140526365051,
+      "users": 500,
+      "nonempty_users": 62
+    },
+    "history_no_attributes": {
+      "all": 0.03225811676059308,
+      "nonempty": 0.26014610290800866,
+      "users": 500,
+      "nonempty_users": 62
+    },
+    "uniform_weights": {
+      "all": 0.025879942191473465,
+      "nonempty": 0.2087092112215602,
+      "users": 500,
+      "nonempty_users": 62
+    },
+    "sqrt_weights": {
+      "all": 0.03059271834842447,
+      "nonempty": 0.24671547055181026,
+      "users": 500,
+      "nonempty_users": 62
+    },
+    "original_text_cbf": {
+      "all": 0.0368893908854671,
+      "nonempty": 0.29749508778602496,
+      "users": 500,
+      "nonempty_users": 62
+    },
+    "llmrec_encoder": {
+      "all": 0.03606780560765302,
+      "nonempty": 0.2908694000617179,
+      "users": 500,
+      "nonempty_users": 62
+    }
+  },
+  "paired_all_users": {
+    "history_attributes_minus_cbf": {
+      "mean_delta": 0.001967625766333554,
+      "ci95": [
+        0.0,
+        0.004708957147136185
+      ],
+      "ci95_20000": [
+        0.0,
+        0.00467658291346975
+      ],
+      "relative_gain_pct": 6.099629996805116,
+      "relative_gain_pct_ci95": [
+        0.0,
+        16.028707438115298
+      ],
+      "wins": 3,
+      "losses": 0,
+      "ties": 497,
+      "changed_order": 31,
+      "changed_membership": 24
+    },
+    "history_attributes_minus_history_no_attributes": {
+      "mean_delta": 0.001967625766333554,
+      "ci95": [
+        0.0,
+        0.004708957147136185
+      ],
+      "ci95_20000": [
+        0.0,
+        0.00467658291346975
+      ],
+      "relative_gain_pct": 6.099629996805116,
+      "relative_gain_pct_ci95": [
+        0.0,
+        16.028707438115298
+      ],
+      "wins": 3,
+      "losses": 0,
+      "ties": 497,
+      "changed_order": 36,
+      "changed_membership": 30
+    },
+    "history_attributes_minus_uniform_weights": {
+      "mean_delta": 0.008345800335453164,
+      "ci95": [
+        0.001530687630700516,
+        0.016136964543248134
+      ],
+      "ci95_20000": [
+        0.0015327790522025669,
+        0.016180985356039082
+      ],
+      "relative_gain_pct": 32.24814133550427,
+      "relative_gain_pct_ci95": [
+        5.429031652966938,
+        79.55348369887872
+      ],
+      "wins": 12,
+      "losses": 5,
+      "ties": 483,
+      "changed_order": 111,
+      "changed_membership": 95
+    },
+    "history_attributes_minus_sqrt_weights": {
+      "mean_delta": 0.0036330241785021552,
+      "ci95": [
+        -0.0007097241830610939,
+        0.008395648855950717
+      ],
+      "ci95_20000": [
+        -0.0007266427445281231,
+        0.008452352129496566
+      ],
+      "relative_gain_pct": 11.875453946671778,
+      "relative_gain_pct_ci95": [
+        -2.198868215792352,
+        31.610295814678054
+      ],
+      "wins": 9,
+      "losses": 4,
+      "ties": 487,
+      "changed_order": 92,
+      "changed_membership": 73
+    },
+    "history_attributes_minus_popularity": {
+      "mean_delta": 0.0032158422197708357,
+      "ci95": [
+        -0.0068180892746120035,
+        0.013783187838565757
+      ],
+      "ci95_20000": [
+        -0.0068521575781268305,
+        0.01387219778987841
+      ],
+      "relative_gain_pct": 10.37037264846915,
+      "relative_gain_pct_ci95": [
+        -20.14081873599623,
+        51.86921735395515
+      ],
+      "wins": 19,
+      "losses": 19,
+      "ties": 462,
+      "changed_order": 500,
+      "changed_membership": 500
+    },
+    "history_attributes_minus_latest_buy": {
+      "mean_delta": -0.015260615753287268,
+      "ci95": [
+        -0.025125114861327503,
+        -0.0060487961240790235
+      ],
+      "ci95_20000": [
+        -0.02497715752142495,
+        -0.006099995192388922
+      ],
+      "relative_gain_pct": -30.838025434958933,
+      "relative_gain_pct_ci95": [
+        -46.85828603410708,
+        -13.969809135621219
+      ],
+      "wins": 12,
+      "losses": 28,
+      "ties": 460,
+      "changed_order": 500,
+      "changed_membership": 500
+    },
+    "history_attributes_minus_latest_buy_or_sell": {
+      "mean_delta": -0.0160927145597375,
+      "ci95": [
+        -0.026289325516013668,
+        -0.006440138548419372
+      ],
+      "ci95_20000": [
+        -0.026164621441569186,
+        -0.006553779871338152
+      ],
+      "relative_gain_pct": -31.981732929570573,
+      "relative_gain_pct_ci95": [
+        -48.18198488087849,
+        -14.69946484557411
+      ],
+      "wins": 12,
+      "losses": 29,
+      "ties": 459,
+      "changed_order": 500,
+      "changed_membership": 500
+    },
+    "history_attributes_minus_original_text_cbf": {
+      "mean_delta": -0.002663648358540464,
+      "ci95": [
+        -0.005728065615507547,
+        0.00018229388887113873
+      ],
+      "ci95_20000": [
+        -0.005701862478797091,
+        0.00019210567881890224
+      ],
+      "relative_gain_pct": -7.2206352412011015,
+      "relative_gain_pct_ci95": [
+        -16.39053505162559,
+        0.5223873952898314
+      ],
+      "wins": 7,
+      "losses": 12,
+      "ties": 481,
+      "changed_order": 483,
+      "changed_membership": 473
+    },
+    "history_attributes_minus_llmrec_encoder": {
+      "mean_delta": -0.0018420630807263905,
+      "ci95": [
+        -0.006088928112388764,
+        0.002229027483025855
+      ],
+      "ci95_20000": [
+        -0.006090702113690179,
+        0.0021986454408722883
+      ],
+      "relative_gain_pct": -5.107222493002276,
+      "relative_gain_pct_ci95": [
+        -16.94668593316403,
+        6.586985821012656
+      ],
+      "wins": 9,
+      "losses": 15,
+      "ties": 476,
+      "changed_order": 486,
+      "changed_membership": 476
+    },
+    "history_no_attributes_minus_cbf": {
+      "mean_delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "ci95_20000": [
+        0.0,
+        0.0
+      ],
+      "relative_gain_pct": 0.0,
+      "relative_gain_pct_ci95": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "losses": 0,
+      "ties": 500,
+      "changed_order": 10,
+      "changed_membership": 7
+    },
+    "llmrec_encoder_minus_original_text_cbf": {
+      "mean_delta": -0.0008215852778140735,
+      "ci95": [
+        -0.0043573042784223704,
+        0.0027666186846208233
+      ],
+      "ci95_20000": [
+        -0.004350651074527257,
+        0.0027998698563378825
+      ],
+      "relative_gain_pct": -2.227158698187517,
+      "relative_gain_pct_ci95": [
+        -11.700250196108097,
+        8.027005931464146
+      ],
+      "wins": 8,
+      "losses": 12,
+      "ties": 480,
+      "changed_order": 446,
+      "changed_membership": 392
+    },
+    "original_text_cbf_minus_cbf": {
+      "mean_delta": 0.004631274124874018,
+      "ci95": [
+        0.0012270412215129838,
+        0.008507485341344248
+      ],
+      "ci95_20000": [
+        0.0012364379551156397,
+        0.008493658016498396
+      ],
+      "relative_gain_pct": 14.356926534941557,
+      "relative_gain_pct_ci95": [
+        3.6724763358124166,
+        30.827913560257873
+      ],
+      "wins": 14,
+      "losses": 6,
+      "ties": 480,
+      "changed_order": 483,
+      "changed_membership": 471
+    },
+    "llmrec_encoder_minus_cbf": {
+      "mean_delta": 0.003809688847059944,
+      "ci95": [
+        -0.0011300531930941032,
+        0.009785224947767913
+      ],
+      "ci95_20000": [
+        -0.0011071681343321244,
+        0.009783331599214446
+      ],
+      "relative_gain_pct": 11.810016298638699,
+      "relative_gain_pct_ci95": [
+        -3.2700759755311313,
+        35.2408920124903
+      ],
+      "wins": 16,
+      "losses": 8,
+      "ties": 476,
+      "changed_order": 486,
+      "changed_membership": 474
+    }
+  },
+  "bootstrap": {
+    "resamples": 100000,
+    "seed": 42,
+    "method": "paired user percentile bootstrap, 2.5/97.5 quantiles; same sampled users for all methods within each group; unadjusted descriptive intervals",
+    "reported_interval_replication_resamples": 20000
+  },
+  "fallback": {
+    "attributes": {
+      "valid": 152,
+      "invalid_output": 2,
+      "infrastructure": 6,
+      "counts_identity_outside_4plus": 340
+    },
+    "no_attributes": {
+      "valid": 156,
+      "invalid_output": 0,
+      "infrastructure": 4,
+      "counts_identity_outside_4plus": 340
+    }
+  },
+  "generation_seconds_unique_source_records": {
+    "attributes": 1277.7933,
+    "no_attributes": 1493.9782,
+    "provided_encoder": 651.4664
+  },
+  "attempt_wall_seconds": {
+    "attributes": 1949.071,
+    "no_attributes": 2045.5415,
+    "provided_encoder": 996.0173
+  },
+  "time_scope": "Generation is nested within attempt wall; do not add these scopes. Unmeasured failed-call tokens/time are not zero.",
+  "verification_20261204": {
+    "raw_label_and_prediction_rows": 175000,
+    "per_user_metric_rows": 17500,
+    "max_individual_error": 0.0,
+    "exact_source_rankings": "500/500 for Uniform, sqrt, both history-weight branches and both masked text branches",
+    "python": "3.12.16",
+    "PYTHONHASHSEED": "0",
+    "new_model_calls": 0,
+    "official_evaluation_run": false
+  },
+  "text_comparison": {
+    "fields": "same five as-of categorical fields; no assetName, ISIN or ticker",
+    "teaching_checkout_commit": "799e54c0493cf7e2b014152548ae5c18ee24a8f5",
+    "encoder_sha256": "abfc9c9d4f65ede71cbc30d1d13594e33dd27d276103d4577db40809fa90aedd",
+    "encoder_bytes_equal_supplied_FKN_sample": true
+  }
+}

@@ -1,0 +1,7 @@
+data/
+.cache/
+.venv/
+__pycache__/
+hw9/outputs/
+hw9/logs/
+output/
