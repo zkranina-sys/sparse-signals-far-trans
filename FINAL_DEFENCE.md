@@ -17,6 +17,7 @@ This file tells a reader (human or automated reviewer) which files in this repos
 | Final model | [`final/outputs/gbm_final_2021-09-01.txt`](final/outputs/gbm_final_2021-09-01.txt) |
 | LLM asset vectors | [`final/emb/llm.npz`](final/emb/llm.npz), manifest [`final/emb/llm_manifest.json`](final/emb/llm_manifest.json) |
 | README with commands | [`final/README.md`](final/README.md) |
+| **Paper (PDF)** | [`final/report/Sparse_Signals_Team_Final_Report_EN.pdf`](final/report/Sparse_Signals_Team_Final_Report_EN.pdf) — A4, 17 pages; includes the paperreview.ai token |
 
 ## 2. Official result (package `FAR_Trans_FKN_Final`, cutoff 2021-09-01, 60-day window, 500 users)
 
@@ -67,7 +68,7 @@ python3 ../FAR_Trans_FKN_Final/fkn_final_evaluate.py --data-dir "../Data FAR-Tra
 | `outputs/predictions.csv`, `official_*.json`, `final_config.json`, `gbm_final_*.txt` | **Submitted artefacts** |
 | `outputs/gbm_ctrl_*`, `gbm_none_*`, `report_*.csv` | Report-only controls (TF-IDF, no text) |
 | `outputs/dev_*.json`, `per_user_*.npz` | Development results on five cutoffs (2021-03-01 … 2021-07-01) |
-| `llm/rules_exp*`, `llm/rules_exp/` | Development study "reranker findings as prompt rules" (paper section 6.4); not part of the submitted method |
+| `llm/rules_exp*`, `llm/rules_exp/` | Development study "reranker findings as prompt rules" (paper section 5); not part of the submitted method |
 | `llm/make_examples.py`, `colab_llm.py`, `fkn_final_llm.ipynb`, `COLAB.md`, `blend.py`, `rules.py` | Abandoned QLoRA ranker and blending; **not used**, no results claimed |
 | `news/` | Partial GDELT collection; **not used** in the submitted method |
 
@@ -75,9 +76,9 @@ python3 ../FAR_Trans_FKN_Final/fkn_final_evaluate.py --data-dir "../Data FAR-Tra
 
 | Location | What it is |
 |---|---|
-| `members/kutranov/hw1`, `hw2`, `hw3` | Kutranov's individual homework for Sessions 1–3 (research question; "Duet" hybrid; news ranker). Development studies, cited in paper sections 6.3 and 7 |
-| `members/kranina/hw2`, `hw3` | Kranina's individual homework: attribute-inference Item Encoder (paper section 6.1) |
-| `members/kodzaeva/`, `members/kodzaeva/hw2`; branch `codex/kodzaeva-hw9-completed` → `members/kodzaeva/hw3` | Kodzaeva's individual homework: history-weight User Encoder (paper section 6.2) |
+| `members/kutranov/hw1`, `hw2`, `hw3` | Kutranov's individual homework for Sessions 1–3 (research question; "Duet" hybrid; news ranker). Development studies, cited in paper sections 1 and 6 |
+| `members/kranina/hw2`, `hw3` | Kranina's individual homework: attribute-inference Item Encoder (paper section 6) |
+| `members/kodzaeva/`, `members/kodzaeva/hw2`; branch `codex/kodzaeva-hw9-completed` → `members/kodzaeva/hw3` | Kodzaeva's individual homework: history-weight User Encoder (paper section 6) |
 
 None of the homework methods was run on the official set. They are development evidence only.
 
