@@ -17,7 +17,7 @@ This file tells a reader (human or automated reviewer) which files in this repos
 | Final model | [`final/outputs/gbm_final_2021-09-01.txt`](final/outputs/gbm_final_2021-09-01.txt) |
 | LLM asset vectors | [`final/emb/llm.npz`](final/emb/llm.npz), manifest [`final/emb/llm_manifest.json`](final/emb/llm_manifest.json) |
 | README with commands | [`final/README.md`](final/README.md) |
-| **Paper (PDF)** | [`final/report/Sparse_Signals_Team_Final_Report_EN.pdf`](final/report/Sparse_Signals_Team_Final_Report_EN.pdf) — A4, 6 pages; includes the paperreview.ai token. Extended version with appendices A–J: [`final/report/Sparse_Signals_Team_Final_Report_EN_extended.pdf`](final/report/Sparse_Signals_Team_Final_Report_EN_extended.pdf) |
+| **Paper (PDF)** | [`final/report/Sparse_Signals_Team_Final_Report_EN.pdf`](final/report/Sparse_Signals_Team_Final_Report_EN.pdf) — A4, 6 pages plus references; includes the paperreview.ai token. Extended version with appendices A–J: [`final/report/Sparse_Signals_Team_Final_Report_EN_extended.pdf`](final/report/Sparse_Signals_Team_Final_Report_EN_extended.pdf) |
 
 ## 2. Official result (package `FAR_Trans_FKN_Final`, cutoff 2021-09-01, 60-day window, 500 users)
 
