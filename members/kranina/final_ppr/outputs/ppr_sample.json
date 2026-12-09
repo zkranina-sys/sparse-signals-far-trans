@@ -1,0 +1,8 @@
+{
+  "salt": "sparse-signals-ppr-v1:",
+  "hash": "sha256",
+  "rule": "buyers_with_purchase_in_label_window sorted by (sha256(salt+customerID), customerID), take first N",
+  "n_debug": 100,
+  "debug_cutoff": "2021-07-01",
+  "note": "Debug sample only for 2021-07-01. Full decision uses all buyers of each dev cutoff. No customer IDs stored."
+}

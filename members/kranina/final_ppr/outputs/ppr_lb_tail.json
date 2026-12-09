@@ -1,0 +1,762 @@
+{
+  "meta": {
+    "note": "Step 1d: Latest-buy own items first, remaining slots to 10 filled by NEW assets by tail score desc. All warm users, denominator n_warm. Horizon 60 days. No ranker training. Sanity: a_pop==latest_buy and g_cobuy_pop30==lb+rule_tail vs dev_llm_*.json.",
+    "cutoffs": [
+      "2021-03-01",
+      "2021-04-01",
+      "2021-05-01",
+      "2021-06-01",
+      "2021-07-01"
+    ],
+    "k": 10,
+    "horizon_days": 60,
+    "tails": [
+      "a_pop",
+      "g_cobuy_pop30",
+      "ppr_co_a0.3",
+      "tfidf_rare_b1_a0.3",
+      "qwen_rare_b1_a0.3",
+      "tfidf_a0.5_b1.0",
+      "qwen_a0.3_b1.0"
+    ]
+  },
+  "per_cutoff": [
+    {
+      "name": "a_pop",
+      "n_warm": 8352,
+      "n_buyers": 2374,
+      "ndcg_all": 0.1585683375597,
+      "ndcg_buyers": 0.557861328125,
+      "cutoff": "2021-03-01",
+      "n_warm_ref_vlad": 8352,
+      "n_buyers_ref_vlad": 2374,
+      "sanity_vs_vlad_latest_buy": 3.780727481084156e-09
+    },
+    {
+      "name": "g_cobuy_pop30",
+      "n_warm": 8352,
+      "n_buyers": 2374,
+      "ndcg_all": 0.16220442950725555,
+      "ndcg_buyers": 0.5706534385681152,
+      "cutoff": "2021-03-01",
+      "n_warm_ref_vlad": 8352,
+      "n_buyers_ref_vlad": 2374,
+      "sanity_vs_vlad_lb_rule_tail": 1.7575523258983594e-09
+    },
+    {
+      "name": "ppr_co_a0.3",
+      "n_warm": 8352,
+      "n_buyers": 2374,
+      "ndcg_all": 0.15859058499336243,
+      "ndcg_buyers": 0.5579397082328796,
+      "cutoff": "2021-03-01",
+      "n_warm_ref_vlad": 8352,
+      "n_buyers_ref_vlad": 2374
+    },
+    {
+      "name": "tfidf_rare_b1_a0.3",
+      "n_warm": 8352,
+      "n_buyers": 2374,
+      "ndcg_all": 0.15852127969264984,
+      "ndcg_buyers": 0.557695746421814,
+      "cutoff": "2021-03-01",
+      "n_warm_ref_vlad": 8352,
+      "n_buyers_ref_vlad": 2374
+    },
+    {
+      "name": "qwen_rare_b1_a0.3",
+      "n_warm": 8352,
+      "n_buyers": 2374,
+      "ndcg_all": 0.1585053950548172,
+      "ndcg_buyers": 0.5576398372650146,
+      "cutoff": "2021-03-01",
+      "n_warm_ref_vlad": 8352,
+      "n_buyers_ref_vlad": 2374
+    },
+    {
+      "name": "tfidf_a0.5_b1.0",
+      "n_warm": 8352,
+      "n_buyers": 2374,
+      "ndcg_all": 0.14928780496120453,
+      "ndcg_buyers": 0.5252113938331604,
+      "cutoff": "2021-03-01",
+      "n_warm_ref_vlad": 8352,
+      "n_buyers_ref_vlad": 2374
+    },
+    {
+      "name": "qwen_a0.3_b1.0",
+      "n_warm": 8352,
+      "n_buyers": 2374,
+      "ndcg_all": 0.1526501625776291,
+      "ndcg_buyers": 0.5370405316352844,
+      "cutoff": "2021-03-01",
+      "n_warm_ref_vlad": 8352,
+      "n_buyers_ref_vlad": 2374
+    },
+    {
+      "name": "a_pop",
+      "n_warm": 10055,
+      "n_buyers": 2366,
+      "ndcg_all": 0.131168931722641,
+      "ndcg_buyers": 0.5574402213096619,
+      "cutoff": "2021-04-01",
+      "n_warm_ref_vlad": 10055,
+      "n_buyers_ref_vlad": 2366,
+      "sanity_vs_vlad_latest_buy": 6.301747734749341e-09
+    },
+    {
+      "name": "g_cobuy_pop30",
+      "n_warm": 10055,
+      "n_buyers": 2366,
+      "ndcg_all": 0.13459813594818115,
+      "ndcg_buyers": 0.5720136165618896,
+      "cutoff": "2021-04-01",
+      "n_warm_ref_vlad": 10055,
+      "n_buyers_ref_vlad": 2366,
+      "sanity_vs_vlad_lb_rule_tail": 2.123833775513617e-09
+    },
+    {
+      "name": "ppr_co_a0.3",
+      "n_warm": 10055,
+      "n_buyers": 2366,
+      "ndcg_all": 0.13098832964897156,
+      "ndcg_buyers": 0.5566726922988892,
+      "cutoff": "2021-04-01",
+      "n_warm_ref_vlad": 10055,
+      "n_buyers_ref_vlad": 2366
+    },
+    {
+      "name": "tfidf_rare_b1_a0.3",
+      "n_warm": 10055,
+      "n_buyers": 2366,
+      "ndcg_all": 0.13089269399642944,
+      "ndcg_buyers": 0.5562662482261658,
+      "cutoff": "2021-04-01",
+      "n_warm_ref_vlad": 10055,
+      "n_buyers_ref_vlad": 2366
+    },
+    {
+      "name": "qwen_rare_b1_a0.3",
+      "n_warm": 10055,
+      "n_buyers": 2366,
+      "ndcg_all": 0.1309884488582611,
+      "ndcg_buyers": 0.5566732287406921,
+      "cutoff": "2021-04-01",
+      "n_warm_ref_vlad": 10055,
+      "n_buyers_ref_vlad": 2366
+    },
+    {
+      "name": "tfidf_a0.5_b1.0",
+      "n_warm": 10055,
+      "n_buyers": 2366,
+      "ndcg_all": 0.1253698170185089,
+      "ndcg_buyers": 0.532795250415802,
+      "cutoff": "2021-04-01",
+      "n_warm_ref_vlad": 10055,
+      "n_buyers_ref_vlad": 2366
+    },
+    {
+      "name": "qwen_a0.3_b1.0",
+      "n_warm": 10055,
+      "n_buyers": 2366,
+      "ndcg_all": 0.1269376277923584,
+      "ndcg_buyers": 0.539458155632019,
+      "cutoff": "2021-04-01",
+      "n_warm_ref_vlad": 10055,
+      "n_buyers_ref_vlad": 2366
+    },
+    {
+      "name": "a_pop",
+      "n_warm": 10239,
+      "n_buyers": 2053,
+      "ndcg_all": 0.1077384203672409,
+      "ndcg_buyers": 0.5373276472091675,
+      "cutoff": "2021-05-01",
+      "n_warm_ref_vlad": 10239,
+      "n_buyers_ref_vlad": 2053,
+      "sanity_vs_vlad_latest_buy": 1.0143596518297215e-09
+    },
+    {
+      "name": "g_cobuy_pop30",
+      "n_warm": 10239,
+      "n_buyers": 2053,
+      "ndcg_all": 0.11029250174760818,
+      "ndcg_buyers": 0.5500657558441162,
+      "cutoff": "2021-05-01",
+      "n_warm_ref_vlad": 10239,
+      "n_buyers_ref_vlad": 2053,
+      "sanity_vs_vlad_lb_rule_tail": 6.628737142522212e-09
+    },
+    {
+      "name": "ppr_co_a0.3",
+      "n_warm": 10239,
+      "n_buyers": 2053,
+      "ndcg_all": 0.10793738812208176,
+      "ndcg_buyers": 0.5383199453353882,
+      "cutoff": "2021-05-01",
+      "n_warm_ref_vlad": 10239,
+      "n_buyers_ref_vlad": 2053
+    },
+    {
+      "name": "tfidf_rare_b1_a0.3",
+      "n_warm": 10239,
+      "n_buyers": 2053,
+      "ndcg_all": 0.10795900225639343,
+      "ndcg_buyers": 0.5384277701377869,
+      "cutoff": "2021-05-01",
+      "n_warm_ref_vlad": 10239,
+      "n_buyers_ref_vlad": 2053
+    },
+    {
+      "name": "qwen_rare_b1_a0.3",
+      "n_warm": 10239,
+      "n_buyers": 2053,
+      "ndcg_all": 0.10819348692893982,
+      "ndcg_buyers": 0.53959721326828,
+      "cutoff": "2021-05-01",
+      "n_warm_ref_vlad": 10239,
+      "n_buyers_ref_vlad": 2053
+    },
+    {
+      "name": "tfidf_a0.5_b1.0",
+      "n_warm": 10239,
+      "n_buyers": 2053,
+      "ndcg_all": 0.1051025539636612,
+      "ndcg_buyers": 0.5241817235946655,
+      "cutoff": "2021-05-01",
+      "n_warm_ref_vlad": 10239,
+      "n_buyers_ref_vlad": 2053
+    },
+    {
+      "name": "qwen_a0.3_b1.0",
+      "n_warm": 10239,
+      "n_buyers": 2053,
+      "ndcg_all": 0.10538914799690247,
+      "ndcg_buyers": 0.5256111025810242,
+      "cutoff": "2021-05-01",
+      "n_warm_ref_vlad": 10239,
+      "n_buyers_ref_vlad": 2053
+    },
+    {
+      "name": "a_pop",
+      "n_warm": 10457,
+      "n_buyers": 1778,
+      "ndcg_all": 0.08763326704502106,
+      "ndcg_buyers": 0.5153999328613281,
+      "cutoff": "2021-06-01",
+      "n_warm_ref_vlad": 10457,
+      "n_buyers_ref_vlad": 1778,
+      "sanity_vs_vlad_latest_buy": 2.2561052331893094e-09
+    },
+    {
+      "name": "g_cobuy_pop30",
+      "n_warm": 10457,
+      "n_buyers": 1778,
+      "ndcg_all": 0.08975923806428909,
+      "ndcg_buyers": 0.5279034972190857,
+      "cutoff": "2021-06-01",
+      "n_warm_ref_vlad": 10457,
+      "n_buyers_ref_vlad": 1778,
+      "sanity_vs_vlad_lb_rule_tail": 2.1448399029067033e-09
+    },
+    {
+      "name": "ppr_co_a0.3",
+      "n_warm": 10457,
+      "n_buyers": 1778,
+      "ndcg_all": 0.08905494213104248,
+      "ndcg_buyers": 0.5237612724304199,
+      "cutoff": "2021-06-01",
+      "n_warm_ref_vlad": 10457,
+      "n_buyers_ref_vlad": 1778
+    },
+    {
+      "name": "tfidf_rare_b1_a0.3",
+      "n_warm": 10457,
+      "n_buyers": 1778,
+      "ndcg_all": 0.08907367289066315,
+      "ndcg_buyers": 0.5238714218139648,
+      "cutoff": "2021-06-01",
+      "n_warm_ref_vlad": 10457,
+      "n_buyers_ref_vlad": 1778
+    },
+    {
+      "name": "qwen_rare_b1_a0.3",
+      "n_warm": 10457,
+      "n_buyers": 1778,
+      "ndcg_all": 0.0891089141368866,
+      "ndcg_buyers": 0.5240787267684937,
+      "cutoff": "2021-06-01",
+      "n_warm_ref_vlad": 10457,
+      "n_buyers_ref_vlad": 1778
+    },
+    {
+      "name": "tfidf_a0.5_b1.0",
+      "n_warm": 10457,
+      "n_buyers": 1778,
+      "ndcg_all": 0.0870632529258728,
+      "ndcg_buyers": 0.512047529220581,
+      "cutoff": "2021-06-01",
+      "n_warm_ref_vlad": 10457,
+      "n_buyers_ref_vlad": 1778
+    },
+    {
+      "name": "qwen_a0.3_b1.0",
+      "n_warm": 10457,
+      "n_buyers": 1778,
+      "ndcg_all": 0.08702876418828964,
+      "ndcg_buyers": 0.5118446350097656,
+      "cutoff": "2021-06-01",
+      "n_warm_ref_vlad": 10457,
+      "n_buyers_ref_vlad": 1778
+    },
+    {
+      "name": "a_pop",
+      "n_warm": 10655,
+      "n_buyers": 1592,
+      "ndcg_all": 0.08056919276714325,
+      "ndcg_buyers": 0.5392366051673889,
+      "cutoff": "2021-07-01",
+      "n_warm_ref_vlad": 10655,
+      "n_buyers_ref_vlad": 1592,
+      "sanity_vs_vlad_latest_buy": 5.281747206264953e-09
+    },
+    {
+      "name": "g_cobuy_pop30",
+      "n_warm": 10655,
+      "n_buyers": 1592,
+      "ndcg_all": 0.08252212405204773,
+      "ndcg_buyers": 0.5523073077201843,
+      "cutoff": "2021-07-01",
+      "n_warm_ref_vlad": 10655,
+      "n_buyers_ref_vlad": 1592,
+      "sanity_vs_vlad_lb_rule_tail": 1.0548052570280575e-09
+    },
+    {
+      "name": "ppr_co_a0.3",
+      "n_warm": 10655,
+      "n_buyers": 1592,
+      "ndcg_all": 0.08181478083133698,
+      "ndcg_buyers": 0.5475731492042542,
+      "cutoff": "2021-07-01",
+      "n_warm_ref_vlad": 10655,
+      "n_buyers_ref_vlad": 1592
+    },
+    {
+      "name": "tfidf_rare_b1_a0.3",
+      "n_warm": 10655,
+      "n_buyers": 1592,
+      "ndcg_all": 0.08180300146341324,
+      "ndcg_buyers": 0.5474943518638611,
+      "cutoff": "2021-07-01",
+      "n_warm_ref_vlad": 10655,
+      "n_buyers_ref_vlad": 1592
+    },
+    {
+      "name": "qwen_rare_b1_a0.3",
+      "n_warm": 10655,
+      "n_buyers": 1592,
+      "ndcg_all": 0.08184152096509933,
+      "ndcg_buyers": 0.5477521419525146,
+      "cutoff": "2021-07-01",
+      "n_warm_ref_vlad": 10655,
+      "n_buyers_ref_vlad": 1592
+    },
+    {
+      "name": "tfidf_a0.5_b1.0",
+      "n_warm": 10655,
+      "n_buyers": 1592,
+      "ndcg_all": 0.0801946297287941,
+      "ndcg_buyers": 0.5367298126220703,
+      "cutoff": "2021-07-01",
+      "n_warm_ref_vlad": 10655,
+      "n_buyers_ref_vlad": 1592
+    },
+    {
+      "name": "qwen_a0.3_b1.0",
+      "n_warm": 10655,
+      "n_buyers": 1592,
+      "ndcg_all": 0.08003006875514984,
+      "ndcg_buyers": 0.5356283783912659,
+      "cutoff": "2021-07-01",
+      "n_warm_ref_vlad": 10655,
+      "n_buyers_ref_vlad": 1592
+    }
+  ],
+  "summary": [
+    {
+      "name": "a_pop",
+      "mean_ndcg_all_over_5_cutoffs": 0.11313562989234924,
+      "per_cutoff": {
+        "2021-03-01": 0.1585683375597,
+        "2021-04-01": 0.131168931722641,
+        "2021-05-01": 0.1077384203672409,
+        "2021-06-01": 0.08763326704502106,
+        "2021-07-01": 0.08056919276714325
+      }
+    },
+    {
+      "name": "g_cobuy_pop30",
+      "mean_ndcg_all_over_5_cutoffs": 0.11587528586387634,
+      "per_cutoff": {
+        "2021-03-01": 0.16220442950725555,
+        "2021-04-01": 0.13459813594818115,
+        "2021-05-01": 0.11029250174760818,
+        "2021-06-01": 0.08975923806428909,
+        "2021-07-01": 0.08252212405204773
+      }
+    },
+    {
+      "name": "ppr_co_a0.3",
+      "mean_ndcg_all_over_5_cutoffs": 0.11367720514535903,
+      "per_cutoff": {
+        "2021-03-01": 0.15859058499336243,
+        "2021-04-01": 0.13098832964897156,
+        "2021-05-01": 0.10793738812208176,
+        "2021-06-01": 0.08905494213104248,
+        "2021-07-01": 0.08181478083133698
+      }
+    },
+    {
+      "name": "tfidf_rare_b1_a0.3",
+      "mean_ndcg_all_over_5_cutoffs": 0.11364993005990982,
+      "per_cutoff": {
+        "2021-03-01": 0.15852127969264984,
+        "2021-04-01": 0.13089269399642944,
+        "2021-05-01": 0.10795900225639343,
+        "2021-06-01": 0.08907367289066315,
+        "2021-07-01": 0.08180300146341324
+      }
+    },
+    {
+      "name": "qwen_rare_b1_a0.3",
+      "mean_ndcg_all_over_5_cutoffs": 0.11372755318880082,
+      "per_cutoff": {
+        "2021-03-01": 0.1585053950548172,
+        "2021-04-01": 0.1309884488582611,
+        "2021-05-01": 0.10819348692893982,
+        "2021-06-01": 0.0891089141368866,
+        "2021-07-01": 0.08184152096509933
+      }
+    },
+    {
+      "name": "tfidf_a0.5_b1.0",
+      "mean_ndcg_all_over_5_cutoffs": 0.1094036117196083,
+      "per_cutoff": {
+        "2021-03-01": 0.14928780496120453,
+        "2021-04-01": 0.1253698170185089,
+        "2021-05-01": 0.1051025539636612,
+        "2021-06-01": 0.0870632529258728,
+        "2021-07-01": 0.0801946297287941
+      }
+    },
+    {
+      "name": "qwen_a0.3_b1.0",
+      "mean_ndcg_all_over_5_cutoffs": 0.11040715426206589,
+      "per_cutoff": {
+        "2021-03-01": 0.1526501625776291,
+        "2021-04-01": 0.1269376277923584,
+        "2021-05-01": 0.10538914799690247,
+        "2021-06-01": 0.08702876418828964,
+        "2021-07-01": 0.08003006875514984
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "a": "qwen_a0.3_b1.0",
+      "b": "tfidf_a0.5_b1.0",
+      "mean_diff_all_pooled": 0.0008976881508715451,
+      "ci95_pooled": [
+        0.0005505281643366786,
+        0.001244184367734223
+      ],
+      "sign_pos": 692,
+      "sign_neg": 567,
+      "sign_p": 0.0004700034035031219,
+      "per_cutoff": [
+        {
+          "cutoff": "2021-03-01",
+          "diff_all": 0.0033623632043600082
+        },
+        {
+          "cutoff": "2021-04-01",
+          "diff_all": 0.001567829865962267
+        },
+        {
+          "cutoff": "2021-05-01",
+          "diff_all": 0.00028659217059612274
+        },
+        {
+          "cutoff": "2021-06-01",
+          "diff_all": -3.449916039244272e-05
+        },
+        {
+          "cutoff": "2021-07-01",
+          "diff_all": -0.00016456838056910783
+        }
+      ],
+      "wins": 3,
+      "losses": 2,
+      "ties": 0
+    },
+    {
+      "a": "qwen_rare_b1_a0.3",
+      "b": "tfidf_rare_b1_a0.3",
+      "mean_diff_all_pooled": 8.059074025368318e-05,
+      "ci95_pooled": [
+        3.571558527046808e-05,
+        0.00012595395243248373
+      ],
+      "sign_pos": 73,
+      "sign_neg": 10,
+      "sign_p": 5.800664942039543e-13,
+      "per_cutoff": [
+        {
+          "cutoff": "2021-03-01",
+          "diff_all": -1.590350984770339e-05
+        },
+        {
+          "cutoff": "2021-04-01",
+          "diff_all": 9.576948650646955e-05
+        },
+        {
+          "cutoff": "2021-05-01",
+          "diff_all": 0.00023447925923392177
+        },
+        {
+          "cutoff": "2021-06-01",
+          "diff_all": 3.525231295498088e-05
+        },
+        {
+          "cutoff": "2021-07-01",
+          "diff_all": 3.852007648674771e-05
+        }
+      ],
+      "wins": 4,
+      "losses": 1,
+      "ties": 0
+    },
+    {
+      "a": "ppr_co_a0.3",
+      "b": "g_cobuy_pop30",
+      "mean_diff_all_pooled": -0.002120165154337883,
+      "ci95_pooled": [
+        -0.0024045478462363734,
+        -0.0018426684500048604
+      ],
+      "sign_pos": 455,
+      "sign_neg": 988,
+      "sign_p": 1.385927055804037e-45,
+      "per_cutoff": [
+        {
+          "cutoff": "2021-03-01",
+          "diff_all": -0.0036138310097157955
+        },
+        {
+          "cutoff": "2021-04-01",
+          "diff_all": -0.00360981747508049
+        },
+        {
+          "cutoff": "2021-05-01",
+          "diff_all": -0.0023551189806312323
+        },
+        {
+          "cutoff": "2021-06-01",
+          "diff_all": -0.0007043039076961577
+        },
+        {
+          "cutoff": "2021-07-01",
+          "diff_all": -0.0007073462475091219
+        }
+      ],
+      "wins": 0,
+      "losses": 5,
+      "ties": 0
+    },
+    {
+      "a": "qwen_rare_b1_a0.3",
+      "b": "g_cobuy_pop30",
+      "mean_diff_all_pooled": -0.002064673462882638,
+      "ci95_pooled": [
+        -0.0023551915687096696,
+        -0.0017929483424892975
+      ],
+      "sign_pos": 463,
+      "sign_neg": 969,
+      "sign_p": 1.8121892228681455e-41,
+      "per_cutoff": [
+        {
+          "cutoff": "2021-03-01",
+          "diff_all": -0.00369904562830925
+        },
+        {
+          "cutoff": "2021-04-01",
+          "diff_all": -0.003609689185395837
+        },
+        {
+          "cutoff": "2021-05-01",
+          "diff_all": -0.002099024597555399
+        },
+        {
+          "cutoff": "2021-06-01",
+          "diff_all": -0.0006503230542875826
+        },
+        {
+          "cutoff": "2021-07-01",
+          "diff_all": -0.0006806032033637166
+        }
+      ],
+      "wins": 0,
+      "losses": 5,
+      "ties": 0
+    },
+    {
+      "a": "tfidf_rare_b1_a0.3",
+      "b": "g_cobuy_pop30",
+      "mean_diff_all_pooled": -0.00214526429772377,
+      "ci95_pooled": [
+        -0.00243309123498926,
+        -0.001871123081885859
+      ],
+      "sign_pos": 444,
+      "sign_neg": 981,
+      "sign_p": 7.459438111752606e-47,
+      "per_cutoff": [
+        {
+          "cutoff": "2021-03-01",
+          "diff_all": -0.003683142364025116
+        },
+        {
+          "cutoff": "2021-04-01",
+          "diff_all": -0.003705458715558052
+        },
+        {
+          "cutoff": "2021-05-01",
+          "diff_all": -0.0023335041478276253
+        },
+        {
+          "cutoff": "2021-06-01",
+          "diff_all": -0.000685575301758945
+        },
+        {
+          "cutoff": "2021-07-01",
+          "diff_all": -0.0007191233453340828
+        }
+      ],
+      "wins": 0,
+      "losses": 5,
+      "ties": 0
+    },
+    {
+      "a": "qwen_a0.3_b1.0",
+      "b": "g_cobuy_pop30",
+      "mean_diff_all_pooled": -0.005268187262117863,
+      "ci95_pooled": [
+        -0.005697147799033266,
+        -0.00484354645284832
+      ],
+      "sign_pos": 402,
+      "sign_neg": 1307,
+      "sign_p": 1.7459151760026243e-111,
+      "per_cutoff": [
+        {
+          "cutoff": "2021-03-01",
+          "diff_all": -0.009554260410368443
+        },
+        {
+          "cutoff": "2021-04-01",
+          "diff_all": -0.007660496514290571
+        },
+        {
+          "cutoff": "2021-05-01",
+          "diff_all": -0.004903360269963741
+        },
+        {
+          "cutoff": "2021-06-01",
+          "diff_all": -0.0027304801624268293
+        },
+        {
+          "cutoff": "2021-07-01",
+          "diff_all": -0.002492055529728532
+        }
+      ],
+      "wins": 0,
+      "losses": 5,
+      "ties": 0
+    },
+    {
+      "a": "tfidf_a0.5_b1.0",
+      "b": "g_cobuy_pop30",
+      "mean_diff_all_pooled": -0.0061658755876123905,
+      "ci95_pooled": [
+        -0.006638147850026817,
+        -0.0057131631290756844
+      ],
+      "sign_pos": 389,
+      "sign_neg": 1414,
+      "sign_p": 2.379022415691806e-136,
+      "per_cutoff": [
+        {
+          "cutoff": "2021-03-01",
+          "diff_all": -0.01291662361472845
+        },
+        {
+          "cutoff": "2021-04-01",
+          "diff_all": -0.009228326380252838
+        },
+        {
+          "cutoff": "2021-05-01",
+          "diff_all": -0.005189951974898577
+        },
+        {
+          "cutoff": "2021-06-01",
+          "diff_all": -0.0026959809474647045
+        },
+        {
+          "cutoff": "2021-07-01",
+          "diff_all": -0.002327487338334322
+        }
+      ],
+      "wins": 0,
+      "losses": 5,
+      "ties": 0
+    },
+    {
+      "a": "qwen_rare_b1_a0.3",
+      "b": "ppr_co_a0.3",
+      "mean_diff_all_pooled": 5.549161141971126e-05,
+      "ci95_pooled": [
+        -3.780371962557115e-06,
+        0.00011548028898057535
+      ],
+      "sign_pos": 87,
+      "sign_neg": 46,
+      "sign_p": 0.0004772225240720683,
+      "per_cutoff": [
+        {
+          "cutoff": "2021-03-01",
+          "diff_all": -8.521467680111527e-05
+        },
+        {
+          "cutoff": "2021-04-01",
+          "diff_all": 1.2841674390529079e-07
+        },
+        {
+          "cutoff": "2021-05-01",
+          "diff_all": 0.00025609423755668104
+        },
+        {
+          "cutoff": "2021-06-01",
+          "diff_all": 5.398080975282937e-05
+        },
+        {
+          "cutoff": "2021-07-01",
+          "diff_all": 2.674300230864901e-05
+        }
+      ],
+      "wins": 4,
+      "losses": 1,
+      "ties": 0
+    }
+  ]
+}

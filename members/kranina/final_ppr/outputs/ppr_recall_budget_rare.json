@@ -1,0 +1,3737 @@
+{
+  "meta": {
+    "note": "Budgeted recall: top-N NEW candidates per user (not in Vlad candidates) by PPR score; vlad_deeper = next N from Vlad generators beyond top-20, round-robin over 6 generators. Step 1c adds rarity-weighted text edges: beta_i = beta/(1 + co-buy count of asset i before cutoff), applied symmetrically as sqrt(w_i*w_j) on text edge (i,j); co-buy edges unchanged. Same rule for qwen and tfidf. Params: alpha=0.3, beta in {1,5}, k=10, N in {2,5,10}.",
+    "cutoffs": [
+      "2021-03-01",
+      "2021-04-01",
+      "2021-05-01",
+      "2021-06-01",
+      "2021-07-01"
+    ],
+    "N_values": [
+      2,
+      5,
+      10
+    ],
+    "k": 10,
+    "variants": [
+      {
+        "name": "co",
+        "variant": "co",
+        "alpha": 0.3,
+        "beta": 0.0,
+        "kind": "ppr",
+        "note": "best_from_step1"
+      },
+      {
+        "name": "tfidf",
+        "variant": "tfidf",
+        "alpha": 0.5,
+        "beta": 1.0,
+        "kind": "ppr",
+        "note": "best_from_step1"
+      },
+      {
+        "name": "qwen",
+        "variant": "qwen",
+        "alpha": 0.3,
+        "beta": 1.0,
+        "kind": "ppr",
+        "note": "best_from_step1"
+      },
+      {
+        "name": "tfidf_a0.3_b1.0",
+        "variant": "tfidf",
+        "alpha": 0.3,
+        "beta": 1.0,
+        "kind": "ppr",
+        "note": "fixed_a0.3_b1.0_k10"
+      },
+      {
+        "name": "qwen_a0.3_b1.0",
+        "variant": "qwen",
+        "alpha": 0.3,
+        "beta": 1.0,
+        "kind": "ppr",
+        "note": "fixed_a0.3_b1.0_k10"
+      },
+      {
+        "name": "tfidf_rare_b1",
+        "variant": "tfidf",
+        "alpha": 0.3,
+        "beta": 1.0,
+        "kind": "ppr_rare",
+        "note": "rarity-weighted: beta_i=beta/(1+buy_count_i), alpha=0.3 beta=1.0 k=10"
+      },
+      {
+        "name": "qwen_rare_b1",
+        "variant": "qwen",
+        "alpha": 0.3,
+        "beta": 1.0,
+        "kind": "ppr_rare",
+        "note": "rarity-weighted: beta_i=beta/(1+buy_count_i), alpha=0.3 beta=1.0 k=10"
+      },
+      {
+        "name": "tfidf_rare_b5",
+        "variant": "tfidf",
+        "alpha": 0.3,
+        "beta": 5.0,
+        "kind": "ppr_rare",
+        "note": "rarity-weighted: beta_i=beta/(1+buy_count_i), alpha=0.3 beta=5.0 k=10"
+      },
+      {
+        "name": "qwen_rare_b5",
+        "variant": "qwen",
+        "alpha": 0.3,
+        "beta": 5.0,
+        "kind": "ppr_rare",
+        "note": "rarity-weighted: beta_i=beta/(1+buy_count_i), alpha=0.3 beta=5.0 k=10"
+      }
+    ]
+  },
+  "per_cutoff": [
+    {
+      "cutoff": "2021-03-01",
+      "N": 2,
+      "variant": "vlad_deeper",
+      "alpha": null,
+      "beta": null,
+      "k": null,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 25,
+      "gain_pct_of_truth_new": 1.0163,
+      "users_with_gain": 25,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 5,
+      "variant": "vlad_deeper",
+      "alpha": null,
+      "beta": null,
+      "k": null,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 57,
+      "gain_pct_of_truth_new": 2.3171,
+      "users_with_gain": 56,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 10,
+      "variant": "vlad_deeper",
+      "alpha": null,
+      "beta": null,
+      "k": null,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 95,
+      "gain_pct_of_truth_new": 3.8618,
+      "users_with_gain": 89,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 2,
+      "variant": "co",
+      "alpha": 0.3,
+      "beta": 0.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 34,
+      "gain_pct_of_truth_new": 1.3821,
+      "users_with_gain": 34,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 5,
+      "variant": "co",
+      "alpha": 0.3,
+      "beta": 0.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 83,
+      "gain_pct_of_truth_new": 3.374,
+      "users_with_gain": 78,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 10,
+      "variant": "co",
+      "alpha": 0.3,
+      "beta": 0.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 125,
+      "gain_pct_of_truth_new": 5.0813,
+      "users_with_gain": 114,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 2,
+      "variant": "tfidf",
+      "alpha": 0.5,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 14,
+      "gain_pct_of_truth_new": 0.5691,
+      "users_with_gain": 14,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 5,
+      "variant": "tfidf",
+      "alpha": 0.5,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 51,
+      "gain_pct_of_truth_new": 2.0732,
+      "users_with_gain": 50,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 10,
+      "variant": "tfidf",
+      "alpha": 0.5,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 118,
+      "gain_pct_of_truth_new": 4.7967,
+      "users_with_gain": 107,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 2,
+      "variant": "qwen",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 19,
+      "gain_pct_of_truth_new": 0.7724,
+      "users_with_gain": 19,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 5,
+      "variant": "qwen",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 44,
+      "gain_pct_of_truth_new": 1.7886,
+      "users_with_gain": 42,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 10,
+      "variant": "qwen",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 93,
+      "gain_pct_of_truth_new": 3.7805,
+      "users_with_gain": 86,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 2,
+      "variant": "tfidf_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 4,
+      "gain_pct_of_truth_new": 0.1626,
+      "users_with_gain": 4,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 5,
+      "variant": "tfidf_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 26,
+      "gain_pct_of_truth_new": 1.0569,
+      "users_with_gain": 26,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 10,
+      "variant": "tfidf_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 79,
+      "gain_pct_of_truth_new": 3.2114,
+      "users_with_gain": 75,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 2,
+      "variant": "qwen_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 19,
+      "gain_pct_of_truth_new": 0.7724,
+      "users_with_gain": 19,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 5,
+      "variant": "qwen_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 44,
+      "gain_pct_of_truth_new": 1.7886,
+      "users_with_gain": 42,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 10,
+      "variant": "qwen_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 93,
+      "gain_pct_of_truth_new": 3.7805,
+      "users_with_gain": 86,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 2,
+      "variant": "tfidf_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 35,
+      "gain_pct_of_truth_new": 1.4228,
+      "users_with_gain": 35,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 5,
+      "variant": "tfidf_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 82,
+      "gain_pct_of_truth_new": 3.3333,
+      "users_with_gain": 77,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 10,
+      "variant": "tfidf_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 126,
+      "gain_pct_of_truth_new": 5.122,
+      "users_with_gain": 115,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 2,
+      "variant": "qwen_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 35,
+      "gain_pct_of_truth_new": 1.4228,
+      "users_with_gain": 35,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 5,
+      "variant": "qwen_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 82,
+      "gain_pct_of_truth_new": 3.3333,
+      "users_with_gain": 77,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 10,
+      "variant": "qwen_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 127,
+      "gain_pct_of_truth_new": 5.1626,
+      "users_with_gain": 116,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 2,
+      "variant": "tfidf_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 34,
+      "gain_pct_of_truth_new": 1.3821,
+      "users_with_gain": 34,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 5,
+      "variant": "tfidf_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 83,
+      "gain_pct_of_truth_new": 3.374,
+      "users_with_gain": 78,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 10,
+      "variant": "tfidf_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 126,
+      "gain_pct_of_truth_new": 5.122,
+      "users_with_gain": 116,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 2,
+      "variant": "qwen_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 34,
+      "gain_pct_of_truth_new": 1.3821,
+      "users_with_gain": 34,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 5,
+      "variant": "qwen_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 81,
+      "gain_pct_of_truth_new": 3.2927,
+      "users_with_gain": 76,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 10,
+      "variant": "qwen_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 2460,
+      "truth_new_in_vlad_total": 1866,
+      "gain": 124,
+      "gain_pct_of_truth_new": 5.0407,
+      "users_with_gain": 113,
+      "n_users": 2374
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 2,
+      "variant": "vlad_deeper",
+      "alpha": null,
+      "beta": null,
+      "k": null,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 25,
+      "gain_pct_of_truth_new": 1.0785,
+      "users_with_gain": 25,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 5,
+      "variant": "vlad_deeper",
+      "alpha": null,
+      "beta": null,
+      "k": null,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 55,
+      "gain_pct_of_truth_new": 2.3727,
+      "users_with_gain": 54,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 10,
+      "variant": "vlad_deeper",
+      "alpha": null,
+      "beta": null,
+      "k": null,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 87,
+      "gain_pct_of_truth_new": 3.7532,
+      "users_with_gain": 83,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 2,
+      "variant": "co",
+      "alpha": 0.3,
+      "beta": 0.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 28,
+      "gain_pct_of_truth_new": 1.2079,
+      "users_with_gain": 28,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 5,
+      "variant": "co",
+      "alpha": 0.3,
+      "beta": 0.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 70,
+      "gain_pct_of_truth_new": 3.0198,
+      "users_with_gain": 66,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 10,
+      "variant": "co",
+      "alpha": 0.3,
+      "beta": 0.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 114,
+      "gain_pct_of_truth_new": 4.918,
+      "users_with_gain": 103,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 2,
+      "variant": "tfidf",
+      "alpha": 0.5,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 11,
+      "gain_pct_of_truth_new": 0.4745,
+      "users_with_gain": 11,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 5,
+      "variant": "tfidf",
+      "alpha": 0.5,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 40,
+      "gain_pct_of_truth_new": 1.7256,
+      "users_with_gain": 38,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 10,
+      "variant": "tfidf",
+      "alpha": 0.5,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 93,
+      "gain_pct_of_truth_new": 4.0121,
+      "users_with_gain": 86,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 2,
+      "variant": "qwen",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 19,
+      "gain_pct_of_truth_new": 0.8197,
+      "users_with_gain": 19,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 5,
+      "variant": "qwen",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 52,
+      "gain_pct_of_truth_new": 2.2433,
+      "users_with_gain": 48,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 10,
+      "variant": "qwen",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 99,
+      "gain_pct_of_truth_new": 4.2709,
+      "users_with_gain": 91,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 2,
+      "variant": "tfidf_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 6,
+      "gain_pct_of_truth_new": 0.2588,
+      "users_with_gain": 6,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 5,
+      "variant": "tfidf_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 24,
+      "gain_pct_of_truth_new": 1.0354,
+      "users_with_gain": 23,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 10,
+      "variant": "tfidf_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 61,
+      "gain_pct_of_truth_new": 2.6316,
+      "users_with_gain": 56,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 2,
+      "variant": "qwen_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 19,
+      "gain_pct_of_truth_new": 0.8197,
+      "users_with_gain": 19,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 5,
+      "variant": "qwen_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 52,
+      "gain_pct_of_truth_new": 2.2433,
+      "users_with_gain": 48,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 10,
+      "variant": "qwen_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 99,
+      "gain_pct_of_truth_new": 4.2709,
+      "users_with_gain": 91,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 2,
+      "variant": "tfidf_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 28,
+      "gain_pct_of_truth_new": 1.2079,
+      "users_with_gain": 28,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 5,
+      "variant": "tfidf_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 69,
+      "gain_pct_of_truth_new": 2.9767,
+      "users_with_gain": 65,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 10,
+      "variant": "tfidf_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 116,
+      "gain_pct_of_truth_new": 5.0043,
+      "users_with_gain": 105,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 2,
+      "variant": "qwen_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 28,
+      "gain_pct_of_truth_new": 1.2079,
+      "users_with_gain": 28,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 5,
+      "variant": "qwen_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 70,
+      "gain_pct_of_truth_new": 3.0198,
+      "users_with_gain": 66,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 10,
+      "variant": "qwen_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 117,
+      "gain_pct_of_truth_new": 5.0475,
+      "users_with_gain": 105,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 2,
+      "variant": "tfidf_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 26,
+      "gain_pct_of_truth_new": 1.1217,
+      "users_with_gain": 26,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 5,
+      "variant": "tfidf_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 70,
+      "gain_pct_of_truth_new": 3.0198,
+      "users_with_gain": 66,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 10,
+      "variant": "tfidf_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 119,
+      "gain_pct_of_truth_new": 5.1337,
+      "users_with_gain": 106,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 2,
+      "variant": "qwen_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 26,
+      "gain_pct_of_truth_new": 1.1217,
+      "users_with_gain": 26,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 5,
+      "variant": "qwen_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 71,
+      "gain_pct_of_truth_new": 3.063,
+      "users_with_gain": 67,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 10,
+      "variant": "qwen_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 2318,
+      "truth_new_in_vlad_total": 1755,
+      "gain": 117,
+      "gain_pct_of_truth_new": 5.0475,
+      "users_with_gain": 105,
+      "n_users": 2366
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 2,
+      "variant": "vlad_deeper",
+      "alpha": null,
+      "beta": null,
+      "k": null,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 27,
+      "gain_pct_of_truth_new": 1.3287,
+      "users_with_gain": 27,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 5,
+      "variant": "vlad_deeper",
+      "alpha": null,
+      "beta": null,
+      "k": null,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 43,
+      "gain_pct_of_truth_new": 2.1161,
+      "users_with_gain": 39,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 10,
+      "variant": "vlad_deeper",
+      "alpha": null,
+      "beta": null,
+      "k": null,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 70,
+      "gain_pct_of_truth_new": 3.4449,
+      "users_with_gain": 64,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 2,
+      "variant": "co",
+      "alpha": 0.3,
+      "beta": 0.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 19,
+      "gain_pct_of_truth_new": 0.935,
+      "users_with_gain": 19,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 5,
+      "variant": "co",
+      "alpha": 0.3,
+      "beta": 0.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 67,
+      "gain_pct_of_truth_new": 3.2972,
+      "users_with_gain": 60,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 10,
+      "variant": "co",
+      "alpha": 0.3,
+      "beta": 0.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 133,
+      "gain_pct_of_truth_new": 6.5453,
+      "users_with_gain": 111,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 2,
+      "variant": "tfidf",
+      "alpha": 0.5,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 7,
+      "gain_pct_of_truth_new": 0.3445,
+      "users_with_gain": 7,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 5,
+      "variant": "tfidf",
+      "alpha": 0.5,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 33,
+      "gain_pct_of_truth_new": 1.624,
+      "users_with_gain": 32,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 10,
+      "variant": "tfidf",
+      "alpha": 0.5,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 96,
+      "gain_pct_of_truth_new": 4.7244,
+      "users_with_gain": 83,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 2,
+      "variant": "qwen",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 20,
+      "gain_pct_of_truth_new": 0.9843,
+      "users_with_gain": 20,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 5,
+      "variant": "qwen",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 48,
+      "gain_pct_of_truth_new": 2.3622,
+      "users_with_gain": 42,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 10,
+      "variant": "qwen",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 97,
+      "gain_pct_of_truth_new": 4.7736,
+      "users_with_gain": 79,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 2,
+      "variant": "tfidf_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 2,
+      "gain_pct_of_truth_new": 0.0984,
+      "users_with_gain": 2,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 5,
+      "variant": "tfidf_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 25,
+      "gain_pct_of_truth_new": 1.2303,
+      "users_with_gain": 25,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 10,
+      "variant": "tfidf_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 66,
+      "gain_pct_of_truth_new": 3.248,
+      "users_with_gain": 58,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 2,
+      "variant": "qwen_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 20,
+      "gain_pct_of_truth_new": 0.9843,
+      "users_with_gain": 20,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 5,
+      "variant": "qwen_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 48,
+      "gain_pct_of_truth_new": 2.3622,
+      "users_with_gain": 42,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 10,
+      "variant": "qwen_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 97,
+      "gain_pct_of_truth_new": 4.7736,
+      "users_with_gain": 79,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 2,
+      "variant": "tfidf_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 25,
+      "gain_pct_of_truth_new": 1.2303,
+      "users_with_gain": 23,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 5,
+      "variant": "tfidf_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 67,
+      "gain_pct_of_truth_new": 3.2972,
+      "users_with_gain": 60,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 10,
+      "variant": "tfidf_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 136,
+      "gain_pct_of_truth_new": 6.6929,
+      "users_with_gain": 114,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 2,
+      "variant": "qwen_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 25,
+      "gain_pct_of_truth_new": 1.2303,
+      "users_with_gain": 23,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 5,
+      "variant": "qwen_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 67,
+      "gain_pct_of_truth_new": 3.2972,
+      "users_with_gain": 60,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 10,
+      "variant": "qwen_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 137,
+      "gain_pct_of_truth_new": 6.7421,
+      "users_with_gain": 114,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 2,
+      "variant": "tfidf_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 25,
+      "gain_pct_of_truth_new": 1.2303,
+      "users_with_gain": 23,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 5,
+      "variant": "tfidf_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 67,
+      "gain_pct_of_truth_new": 3.2972,
+      "users_with_gain": 60,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 10,
+      "variant": "tfidf_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 137,
+      "gain_pct_of_truth_new": 6.7421,
+      "users_with_gain": 113,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 2,
+      "variant": "qwen_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 25,
+      "gain_pct_of_truth_new": 1.2303,
+      "users_with_gain": 23,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 5,
+      "variant": "qwen_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 68,
+      "gain_pct_of_truth_new": 3.3465,
+      "users_with_gain": 61,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 10,
+      "variant": "qwen_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 2032,
+      "truth_new_in_vlad_total": 1411,
+      "gain": 136,
+      "gain_pct_of_truth_new": 6.6929,
+      "users_with_gain": 113,
+      "n_users": 2053
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 2,
+      "variant": "vlad_deeper",
+      "alpha": null,
+      "beta": null,
+      "k": null,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 25,
+      "gain_pct_of_truth_new": 1.547,
+      "users_with_gain": 25,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 5,
+      "variant": "vlad_deeper",
+      "alpha": null,
+      "beta": null,
+      "k": null,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 44,
+      "gain_pct_of_truth_new": 2.7228,
+      "users_with_gain": 43,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 10,
+      "variant": "vlad_deeper",
+      "alpha": null,
+      "beta": null,
+      "k": null,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 83,
+      "gain_pct_of_truth_new": 5.1361,
+      "users_with_gain": 76,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 2,
+      "variant": "co",
+      "alpha": 0.3,
+      "beta": 0.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 31,
+      "gain_pct_of_truth_new": 1.9183,
+      "users_with_gain": 30,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 5,
+      "variant": "co",
+      "alpha": 0.3,
+      "beta": 0.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 77,
+      "gain_pct_of_truth_new": 4.7649,
+      "users_with_gain": 73,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 10,
+      "variant": "co",
+      "alpha": 0.3,
+      "beta": 0.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 129,
+      "gain_pct_of_truth_new": 7.9827,
+      "users_with_gain": 111,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 2,
+      "variant": "tfidf",
+      "alpha": 0.5,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 8,
+      "gain_pct_of_truth_new": 0.495,
+      "users_with_gain": 8,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 5,
+      "variant": "tfidf",
+      "alpha": 0.5,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 36,
+      "gain_pct_of_truth_new": 2.2277,
+      "users_with_gain": 34,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 10,
+      "variant": "tfidf",
+      "alpha": 0.5,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 95,
+      "gain_pct_of_truth_new": 5.8787,
+      "users_with_gain": 86,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 2,
+      "variant": "qwen",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 14,
+      "gain_pct_of_truth_new": 0.8663,
+      "users_with_gain": 14,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 5,
+      "variant": "qwen",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 43,
+      "gain_pct_of_truth_new": 2.6609,
+      "users_with_gain": 39,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 10,
+      "variant": "qwen",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 82,
+      "gain_pct_of_truth_new": 5.0743,
+      "users_with_gain": 70,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 2,
+      "variant": "tfidf_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 5,
+      "gain_pct_of_truth_new": 0.3094,
+      "users_with_gain": 5,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 5,
+      "variant": "tfidf_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 23,
+      "gain_pct_of_truth_new": 1.4233,
+      "users_with_gain": 22,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 10,
+      "variant": "tfidf_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 70,
+      "gain_pct_of_truth_new": 4.3317,
+      "users_with_gain": 65,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 2,
+      "variant": "qwen_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 14,
+      "gain_pct_of_truth_new": 0.8663,
+      "users_with_gain": 14,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 5,
+      "variant": "qwen_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 43,
+      "gain_pct_of_truth_new": 2.6609,
+      "users_with_gain": 39,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 10,
+      "variant": "qwen_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 82,
+      "gain_pct_of_truth_new": 5.0743,
+      "users_with_gain": 70,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 2,
+      "variant": "tfidf_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 31,
+      "gain_pct_of_truth_new": 1.9183,
+      "users_with_gain": 30,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 5,
+      "variant": "tfidf_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 77,
+      "gain_pct_of_truth_new": 4.7649,
+      "users_with_gain": 73,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 10,
+      "variant": "tfidf_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 133,
+      "gain_pct_of_truth_new": 8.2302,
+      "users_with_gain": 114,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 2,
+      "variant": "qwen_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 31,
+      "gain_pct_of_truth_new": 1.9183,
+      "users_with_gain": 30,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 5,
+      "variant": "qwen_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 77,
+      "gain_pct_of_truth_new": 4.7649,
+      "users_with_gain": 73,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 10,
+      "variant": "qwen_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 131,
+      "gain_pct_of_truth_new": 8.1064,
+      "users_with_gain": 113,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 2,
+      "variant": "tfidf_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 32,
+      "gain_pct_of_truth_new": 1.9802,
+      "users_with_gain": 31,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 5,
+      "variant": "tfidf_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 75,
+      "gain_pct_of_truth_new": 4.6411,
+      "users_with_gain": 71,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 10,
+      "variant": "tfidf_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 132,
+      "gain_pct_of_truth_new": 8.1683,
+      "users_with_gain": 113,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 2,
+      "variant": "qwen_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 32,
+      "gain_pct_of_truth_new": 1.9802,
+      "users_with_gain": 31,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 5,
+      "variant": "qwen_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 76,
+      "gain_pct_of_truth_new": 4.703,
+      "users_with_gain": 72,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 10,
+      "variant": "qwen_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 1616,
+      "truth_new_in_vlad_total": 1047,
+      "gain": 132,
+      "gain_pct_of_truth_new": 8.1683,
+      "users_with_gain": 114,
+      "n_users": 1778
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 2,
+      "variant": "vlad_deeper",
+      "alpha": null,
+      "beta": null,
+      "k": null,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 21,
+      "gain_pct_of_truth_new": 1.6522,
+      "users_with_gain": 21,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 5,
+      "variant": "vlad_deeper",
+      "alpha": null,
+      "beta": null,
+      "k": null,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 44,
+      "gain_pct_of_truth_new": 3.4618,
+      "users_with_gain": 44,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 10,
+      "variant": "vlad_deeper",
+      "alpha": null,
+      "beta": null,
+      "k": null,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 71,
+      "gain_pct_of_truth_new": 5.5862,
+      "users_with_gain": 68,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 2,
+      "variant": "co",
+      "alpha": 0.3,
+      "beta": 0.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 19,
+      "gain_pct_of_truth_new": 1.4949,
+      "users_with_gain": 19,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 5,
+      "variant": "co",
+      "alpha": 0.3,
+      "beta": 0.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 67,
+      "gain_pct_of_truth_new": 5.2714,
+      "users_with_gain": 65,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 10,
+      "variant": "co",
+      "alpha": 0.3,
+      "beta": 0.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 115,
+      "gain_pct_of_truth_new": 9.048,
+      "users_with_gain": 105,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 2,
+      "variant": "tfidf",
+      "alpha": 0.5,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 11,
+      "gain_pct_of_truth_new": 0.8655,
+      "users_with_gain": 11,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 5,
+      "variant": "tfidf",
+      "alpha": 0.5,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 33,
+      "gain_pct_of_truth_new": 2.5964,
+      "users_with_gain": 31,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 10,
+      "variant": "tfidf",
+      "alpha": 0.5,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 75,
+      "gain_pct_of_truth_new": 5.9009,
+      "users_with_gain": 71,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 2,
+      "variant": "qwen",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 8,
+      "gain_pct_of_truth_new": 0.6294,
+      "users_with_gain": 8,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 5,
+      "variant": "qwen",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 21,
+      "gain_pct_of_truth_new": 1.6522,
+      "users_with_gain": 21,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 10,
+      "variant": "qwen",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 46,
+      "gain_pct_of_truth_new": 3.6192,
+      "users_with_gain": 46,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 2,
+      "variant": "tfidf_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 5,
+      "gain_pct_of_truth_new": 0.3934,
+      "users_with_gain": 5,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 5,
+      "variant": "tfidf_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 23,
+      "gain_pct_of_truth_new": 1.8096,
+      "users_with_gain": 23,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 10,
+      "variant": "tfidf_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 50,
+      "gain_pct_of_truth_new": 3.9339,
+      "users_with_gain": 47,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 2,
+      "variant": "qwen_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 8,
+      "gain_pct_of_truth_new": 0.6294,
+      "users_with_gain": 8,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 5,
+      "variant": "qwen_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 21,
+      "gain_pct_of_truth_new": 1.6522,
+      "users_with_gain": 21,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 10,
+      "variant": "qwen_a0.3_b1.0",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 46,
+      "gain_pct_of_truth_new": 3.6192,
+      "users_with_gain": 46,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 2,
+      "variant": "tfidf_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 23,
+      "gain_pct_of_truth_new": 1.8096,
+      "users_with_gain": 23,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 5,
+      "variant": "tfidf_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 66,
+      "gain_pct_of_truth_new": 5.1928,
+      "users_with_gain": 64,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 10,
+      "variant": "tfidf_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 116,
+      "gain_pct_of_truth_new": 9.1267,
+      "users_with_gain": 106,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 2,
+      "variant": "qwen_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 23,
+      "gain_pct_of_truth_new": 1.8096,
+      "users_with_gain": 23,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 5,
+      "variant": "qwen_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 65,
+      "gain_pct_of_truth_new": 5.1141,
+      "users_with_gain": 63,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 10,
+      "variant": "qwen_rare_b1",
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 115,
+      "gain_pct_of_truth_new": 9.048,
+      "users_with_gain": 105,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 2,
+      "variant": "tfidf_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 23,
+      "gain_pct_of_truth_new": 1.8096,
+      "users_with_gain": 23,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 5,
+      "variant": "tfidf_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 66,
+      "gain_pct_of_truth_new": 5.1928,
+      "users_with_gain": 64,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 10,
+      "variant": "tfidf_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 115,
+      "gain_pct_of_truth_new": 9.048,
+      "users_with_gain": 105,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 2,
+      "variant": "qwen_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 23,
+      "gain_pct_of_truth_new": 1.8096,
+      "users_with_gain": 23,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 5,
+      "variant": "qwen_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 64,
+      "gain_pct_of_truth_new": 5.0354,
+      "users_with_gain": 62,
+      "n_users": 1592
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 10,
+      "variant": "qwen_rare_b5",
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "truth_new_total": 1271,
+      "truth_new_in_vlad_total": 801,
+      "gain": 115,
+      "gain_pct_of_truth_new": 9.048,
+      "users_with_gain": 106,
+      "n_users": 1592
+    }
+  ],
+  "summary": [
+    {
+      "variant": "vlad_deeper",
+      "N": 2,
+      "alpha": null,
+      "beta": null,
+      "k": null,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 123,
+      "gain_pct_of_truth_new": 1.2684,
+      "users_with_gain_total": 123
+    },
+    {
+      "variant": "vlad_deeper",
+      "N": 5,
+      "alpha": null,
+      "beta": null,
+      "k": null,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 243,
+      "gain_pct_of_truth_new": 2.5059,
+      "users_with_gain_total": 236
+    },
+    {
+      "variant": "vlad_deeper",
+      "N": 10,
+      "alpha": null,
+      "beta": null,
+      "k": null,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 406,
+      "gain_pct_of_truth_new": 4.1869,
+      "users_with_gain_total": 380
+    },
+    {
+      "variant": "co",
+      "N": 2,
+      "alpha": 0.3,
+      "beta": 0.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 131,
+      "gain_pct_of_truth_new": 1.3509,
+      "users_with_gain_total": 130
+    },
+    {
+      "variant": "co",
+      "N": 5,
+      "alpha": 0.3,
+      "beta": 0.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 364,
+      "gain_pct_of_truth_new": 3.7537,
+      "users_with_gain_total": 342
+    },
+    {
+      "variant": "co",
+      "N": 10,
+      "alpha": 0.3,
+      "beta": 0.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 616,
+      "gain_pct_of_truth_new": 6.3525,
+      "users_with_gain_total": 544
+    },
+    {
+      "variant": "tfidf",
+      "N": 2,
+      "alpha": 0.5,
+      "beta": 1.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 51,
+      "gain_pct_of_truth_new": 0.5259,
+      "users_with_gain_total": 51
+    },
+    {
+      "variant": "tfidf",
+      "N": 5,
+      "alpha": 0.5,
+      "beta": 1.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 193,
+      "gain_pct_of_truth_new": 1.9903,
+      "users_with_gain_total": 185
+    },
+    {
+      "variant": "tfidf",
+      "N": 10,
+      "alpha": 0.5,
+      "beta": 1.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 477,
+      "gain_pct_of_truth_new": 4.919,
+      "users_with_gain_total": 433
+    },
+    {
+      "variant": "qwen",
+      "N": 2,
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 80,
+      "gain_pct_of_truth_new": 0.825,
+      "users_with_gain_total": 80
+    },
+    {
+      "variant": "qwen",
+      "N": 5,
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 208,
+      "gain_pct_of_truth_new": 2.145,
+      "users_with_gain_total": 192
+    },
+    {
+      "variant": "qwen",
+      "N": 10,
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 417,
+      "gain_pct_of_truth_new": 4.3003,
+      "users_with_gain_total": 372
+    },
+    {
+      "variant": "tfidf_a0.3_b1.0",
+      "N": 2,
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 22,
+      "gain_pct_of_truth_new": 0.2269,
+      "users_with_gain_total": 22
+    },
+    {
+      "variant": "tfidf_a0.3_b1.0",
+      "N": 5,
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 121,
+      "gain_pct_of_truth_new": 1.2478,
+      "users_with_gain_total": 119
+    },
+    {
+      "variant": "tfidf_a0.3_b1.0",
+      "N": 10,
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 326,
+      "gain_pct_of_truth_new": 3.3619,
+      "users_with_gain_total": 301
+    },
+    {
+      "variant": "qwen_a0.3_b1.0",
+      "N": 2,
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 80,
+      "gain_pct_of_truth_new": 0.825,
+      "users_with_gain_total": 80
+    },
+    {
+      "variant": "qwen_a0.3_b1.0",
+      "N": 5,
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 208,
+      "gain_pct_of_truth_new": 2.145,
+      "users_with_gain_total": 192
+    },
+    {
+      "variant": "qwen_a0.3_b1.0",
+      "N": 10,
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 417,
+      "gain_pct_of_truth_new": 4.3003,
+      "users_with_gain_total": 372
+    },
+    {
+      "variant": "tfidf_rare_b1",
+      "N": 2,
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 142,
+      "gain_pct_of_truth_new": 1.4644,
+      "users_with_gain_total": 139
+    },
+    {
+      "variant": "tfidf_rare_b1",
+      "N": 5,
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 361,
+      "gain_pct_of_truth_new": 3.7228,
+      "users_with_gain_total": 339
+    },
+    {
+      "variant": "tfidf_rare_b1",
+      "N": 10,
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 627,
+      "gain_pct_of_truth_new": 6.4659,
+      "users_with_gain_total": 554
+    },
+    {
+      "variant": "qwen_rare_b1",
+      "N": 2,
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 142,
+      "gain_pct_of_truth_new": 1.4644,
+      "users_with_gain_total": 139
+    },
+    {
+      "variant": "qwen_rare_b1",
+      "N": 5,
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 361,
+      "gain_pct_of_truth_new": 3.7228,
+      "users_with_gain_total": 339
+    },
+    {
+      "variant": "qwen_rare_b1",
+      "N": 10,
+      "alpha": 0.3,
+      "beta": 1.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 627,
+      "gain_pct_of_truth_new": 6.4659,
+      "users_with_gain_total": 553
+    },
+    {
+      "variant": "tfidf_rare_b5",
+      "N": 2,
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 140,
+      "gain_pct_of_truth_new": 1.4437,
+      "users_with_gain_total": 137
+    },
+    {
+      "variant": "tfidf_rare_b5",
+      "N": 5,
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 361,
+      "gain_pct_of_truth_new": 3.7228,
+      "users_with_gain_total": 339
+    },
+    {
+      "variant": "tfidf_rare_b5",
+      "N": 10,
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 629,
+      "gain_pct_of_truth_new": 6.4865,
+      "users_with_gain_total": 553
+    },
+    {
+      "variant": "qwen_rare_b5",
+      "N": 2,
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 140,
+      "gain_pct_of_truth_new": 1.4437,
+      "users_with_gain_total": 137
+    },
+    {
+      "variant": "qwen_rare_b5",
+      "N": 5,
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 360,
+      "gain_pct_of_truth_new": 3.7125,
+      "users_with_gain_total": 338
+    },
+    {
+      "variant": "qwen_rare_b5",
+      "N": 10,
+      "alpha": 0.3,
+      "beta": 5.0,
+      "k": 10,
+      "n_cutoffs": 5,
+      "truth_new_total": 9697,
+      "truth_new_in_vlad_total": 6880,
+      "gain_total": 624,
+      "gain_pct_of_truth_new": 6.435,
+      "users_with_gain_total": 551
+    }
+  ],
+  "diffs_per_cutoff": [
+    {
+      "cutoff": "2021-03-01",
+      "N": 2,
+      "qwen_best": 19,
+      "tfidf_best": 14,
+      "vlad_deeper": 25,
+      "qwen_fixed_a0.3_b1.0": 19,
+      "tfidf_fixed_a0.3_b1.0": 4,
+      "qwen_rare_b1": 35,
+      "tfidf_rare_b1": 35,
+      "qwen_rare_b5": 34,
+      "tfidf_rare_b5": 34,
+      "qwen_minus_tfidf_best": 5,
+      "qwen_minus_vlad_deeper": -6,
+      "qwen_fixed_minus_tfidf_fixed": 15,
+      "qwen_rare_b1_minus_tfidf_rare_b1": 0,
+      "qwen_rare_b1_minus_vlad_deeper": 10,
+      "qwen_rare_b5_minus_tfidf_rare_b5": 0,
+      "qwen_rare_b5_minus_vlad_deeper": 9
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 2,
+      "qwen_best": 19,
+      "tfidf_best": 11,
+      "vlad_deeper": 25,
+      "qwen_fixed_a0.3_b1.0": 19,
+      "tfidf_fixed_a0.3_b1.0": 6,
+      "qwen_rare_b1": 28,
+      "tfidf_rare_b1": 28,
+      "qwen_rare_b5": 26,
+      "tfidf_rare_b5": 26,
+      "qwen_minus_tfidf_best": 8,
+      "qwen_minus_vlad_deeper": -6,
+      "qwen_fixed_minus_tfidf_fixed": 13,
+      "qwen_rare_b1_minus_tfidf_rare_b1": 0,
+      "qwen_rare_b1_minus_vlad_deeper": 3,
+      "qwen_rare_b5_minus_tfidf_rare_b5": 0,
+      "qwen_rare_b5_minus_vlad_deeper": 1
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 2,
+      "qwen_best": 20,
+      "tfidf_best": 7,
+      "vlad_deeper": 27,
+      "qwen_fixed_a0.3_b1.0": 20,
+      "tfidf_fixed_a0.3_b1.0": 2,
+      "qwen_rare_b1": 25,
+      "tfidf_rare_b1": 25,
+      "qwen_rare_b5": 25,
+      "tfidf_rare_b5": 25,
+      "qwen_minus_tfidf_best": 13,
+      "qwen_minus_vlad_deeper": -7,
+      "qwen_fixed_minus_tfidf_fixed": 18,
+      "qwen_rare_b1_minus_tfidf_rare_b1": 0,
+      "qwen_rare_b1_minus_vlad_deeper": -2,
+      "qwen_rare_b5_minus_tfidf_rare_b5": 0,
+      "qwen_rare_b5_minus_vlad_deeper": -2
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 2,
+      "qwen_best": 14,
+      "tfidf_best": 8,
+      "vlad_deeper": 25,
+      "qwen_fixed_a0.3_b1.0": 14,
+      "tfidf_fixed_a0.3_b1.0": 5,
+      "qwen_rare_b1": 31,
+      "tfidf_rare_b1": 31,
+      "qwen_rare_b5": 32,
+      "tfidf_rare_b5": 32,
+      "qwen_minus_tfidf_best": 6,
+      "qwen_minus_vlad_deeper": -11,
+      "qwen_fixed_minus_tfidf_fixed": 9,
+      "qwen_rare_b1_minus_tfidf_rare_b1": 0,
+      "qwen_rare_b1_minus_vlad_deeper": 6,
+      "qwen_rare_b5_minus_tfidf_rare_b5": 0,
+      "qwen_rare_b5_minus_vlad_deeper": 7
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 2,
+      "qwen_best": 8,
+      "tfidf_best": 11,
+      "vlad_deeper": 21,
+      "qwen_fixed_a0.3_b1.0": 8,
+      "tfidf_fixed_a0.3_b1.0": 5,
+      "qwen_rare_b1": 23,
+      "tfidf_rare_b1": 23,
+      "qwen_rare_b5": 23,
+      "tfidf_rare_b5": 23,
+      "qwen_minus_tfidf_best": -3,
+      "qwen_minus_vlad_deeper": -13,
+      "qwen_fixed_minus_tfidf_fixed": 3,
+      "qwen_rare_b1_minus_tfidf_rare_b1": 0,
+      "qwen_rare_b1_minus_vlad_deeper": 2,
+      "qwen_rare_b5_minus_tfidf_rare_b5": 0,
+      "qwen_rare_b5_minus_vlad_deeper": 2
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 5,
+      "qwen_best": 44,
+      "tfidf_best": 51,
+      "vlad_deeper": 57,
+      "qwen_fixed_a0.3_b1.0": 44,
+      "tfidf_fixed_a0.3_b1.0": 26,
+      "qwen_rare_b1": 82,
+      "tfidf_rare_b1": 82,
+      "qwen_rare_b5": 81,
+      "tfidf_rare_b5": 83,
+      "qwen_minus_tfidf_best": -7,
+      "qwen_minus_vlad_deeper": -13,
+      "qwen_fixed_minus_tfidf_fixed": 18,
+      "qwen_rare_b1_minus_tfidf_rare_b1": 0,
+      "qwen_rare_b1_minus_vlad_deeper": 25,
+      "qwen_rare_b5_minus_tfidf_rare_b5": -2,
+      "qwen_rare_b5_minus_vlad_deeper": 24
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 5,
+      "qwen_best": 52,
+      "tfidf_best": 40,
+      "vlad_deeper": 55,
+      "qwen_fixed_a0.3_b1.0": 52,
+      "tfidf_fixed_a0.3_b1.0": 24,
+      "qwen_rare_b1": 70,
+      "tfidf_rare_b1": 69,
+      "qwen_rare_b5": 71,
+      "tfidf_rare_b5": 70,
+      "qwen_minus_tfidf_best": 12,
+      "qwen_minus_vlad_deeper": -3,
+      "qwen_fixed_minus_tfidf_fixed": 28,
+      "qwen_rare_b1_minus_tfidf_rare_b1": 1,
+      "qwen_rare_b1_minus_vlad_deeper": 15,
+      "qwen_rare_b5_minus_tfidf_rare_b5": 1,
+      "qwen_rare_b5_minus_vlad_deeper": 16
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 5,
+      "qwen_best": 48,
+      "tfidf_best": 33,
+      "vlad_deeper": 43,
+      "qwen_fixed_a0.3_b1.0": 48,
+      "tfidf_fixed_a0.3_b1.0": 25,
+      "qwen_rare_b1": 67,
+      "tfidf_rare_b1": 67,
+      "qwen_rare_b5": 68,
+      "tfidf_rare_b5": 67,
+      "qwen_minus_tfidf_best": 15,
+      "qwen_minus_vlad_deeper": 5,
+      "qwen_fixed_minus_tfidf_fixed": 23,
+      "qwen_rare_b1_minus_tfidf_rare_b1": 0,
+      "qwen_rare_b1_minus_vlad_deeper": 24,
+      "qwen_rare_b5_minus_tfidf_rare_b5": 1,
+      "qwen_rare_b5_minus_vlad_deeper": 25
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 5,
+      "qwen_best": 43,
+      "tfidf_best": 36,
+      "vlad_deeper": 44,
+      "qwen_fixed_a0.3_b1.0": 43,
+      "tfidf_fixed_a0.3_b1.0": 23,
+      "qwen_rare_b1": 77,
+      "tfidf_rare_b1": 77,
+      "qwen_rare_b5": 76,
+      "tfidf_rare_b5": 75,
+      "qwen_minus_tfidf_best": 7,
+      "qwen_minus_vlad_deeper": -1,
+      "qwen_fixed_minus_tfidf_fixed": 20,
+      "qwen_rare_b1_minus_tfidf_rare_b1": 0,
+      "qwen_rare_b1_minus_vlad_deeper": 33,
+      "qwen_rare_b5_minus_tfidf_rare_b5": 1,
+      "qwen_rare_b5_minus_vlad_deeper": 32
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 5,
+      "qwen_best": 21,
+      "tfidf_best": 33,
+      "vlad_deeper": 44,
+      "qwen_fixed_a0.3_b1.0": 21,
+      "tfidf_fixed_a0.3_b1.0": 23,
+      "qwen_rare_b1": 65,
+      "tfidf_rare_b1": 66,
+      "qwen_rare_b5": 64,
+      "tfidf_rare_b5": 66,
+      "qwen_minus_tfidf_best": -12,
+      "qwen_minus_vlad_deeper": -23,
+      "qwen_fixed_minus_tfidf_fixed": -2,
+      "qwen_rare_b1_minus_tfidf_rare_b1": -1,
+      "qwen_rare_b1_minus_vlad_deeper": 21,
+      "qwen_rare_b5_minus_tfidf_rare_b5": -2,
+      "qwen_rare_b5_minus_vlad_deeper": 20
+    },
+    {
+      "cutoff": "2021-03-01",
+      "N": 10,
+      "qwen_best": 93,
+      "tfidf_best": 118,
+      "vlad_deeper": 95,
+      "qwen_fixed_a0.3_b1.0": 93,
+      "tfidf_fixed_a0.3_b1.0": 79,
+      "qwen_rare_b1": 127,
+      "tfidf_rare_b1": 126,
+      "qwen_rare_b5": 124,
+      "tfidf_rare_b5": 126,
+      "qwen_minus_tfidf_best": -25,
+      "qwen_minus_vlad_deeper": -2,
+      "qwen_fixed_minus_tfidf_fixed": 14,
+      "qwen_rare_b1_minus_tfidf_rare_b1": 1,
+      "qwen_rare_b1_minus_vlad_deeper": 32,
+      "qwen_rare_b5_minus_tfidf_rare_b5": -2,
+      "qwen_rare_b5_minus_vlad_deeper": 29
+    },
+    {
+      "cutoff": "2021-04-01",
+      "N": 10,
+      "qwen_best": 99,
+      "tfidf_best": 93,
+      "vlad_deeper": 87,
+      "qwen_fixed_a0.3_b1.0": 99,
+      "tfidf_fixed_a0.3_b1.0": 61,
+      "qwen_rare_b1": 117,
+      "tfidf_rare_b1": 116,
+      "qwen_rare_b5": 117,
+      "tfidf_rare_b5": 119,
+      "qwen_minus_tfidf_best": 6,
+      "qwen_minus_vlad_deeper": 12,
+      "qwen_fixed_minus_tfidf_fixed": 38,
+      "qwen_rare_b1_minus_tfidf_rare_b1": 1,
+      "qwen_rare_b1_minus_vlad_deeper": 30,
+      "qwen_rare_b5_minus_tfidf_rare_b5": -2,
+      "qwen_rare_b5_minus_vlad_deeper": 30
+    },
+    {
+      "cutoff": "2021-05-01",
+      "N": 10,
+      "qwen_best": 97,
+      "tfidf_best": 96,
+      "vlad_deeper": 70,
+      "qwen_fixed_a0.3_b1.0": 97,
+      "tfidf_fixed_a0.3_b1.0": 66,
+      "qwen_rare_b1": 137,
+      "tfidf_rare_b1": 136,
+      "qwen_rare_b5": 136,
+      "tfidf_rare_b5": 137,
+      "qwen_minus_tfidf_best": 1,
+      "qwen_minus_vlad_deeper": 27,
+      "qwen_fixed_minus_tfidf_fixed": 31,
+      "qwen_rare_b1_minus_tfidf_rare_b1": 1,
+      "qwen_rare_b1_minus_vlad_deeper": 67,
+      "qwen_rare_b5_minus_tfidf_rare_b5": -1,
+      "qwen_rare_b5_minus_vlad_deeper": 66
+    },
+    {
+      "cutoff": "2021-06-01",
+      "N": 10,
+      "qwen_best": 82,
+      "tfidf_best": 95,
+      "vlad_deeper": 83,
+      "qwen_fixed_a0.3_b1.0": 82,
+      "tfidf_fixed_a0.3_b1.0": 70,
+      "qwen_rare_b1": 131,
+      "tfidf_rare_b1": 133,
+      "qwen_rare_b5": 132,
+      "tfidf_rare_b5": 132,
+      "qwen_minus_tfidf_best": -13,
+      "qwen_minus_vlad_deeper": -1,
+      "qwen_fixed_minus_tfidf_fixed": 12,
+      "qwen_rare_b1_minus_tfidf_rare_b1": -2,
+      "qwen_rare_b1_minus_vlad_deeper": 48,
+      "qwen_rare_b5_minus_tfidf_rare_b5": 0,
+      "qwen_rare_b5_minus_vlad_deeper": 49
+    },
+    {
+      "cutoff": "2021-07-01",
+      "N": 10,
+      "qwen_best": 46,
+      "tfidf_best": 75,
+      "vlad_deeper": 71,
+      "qwen_fixed_a0.3_b1.0": 46,
+      "tfidf_fixed_a0.3_b1.0": 50,
+      "qwen_rare_b1": 115,
+      "tfidf_rare_b1": 116,
+      "qwen_rare_b5": 115,
+      "tfidf_rare_b5": 115,
+      "qwen_minus_tfidf_best": -29,
+      "qwen_minus_vlad_deeper": -25,
+      "qwen_fixed_minus_tfidf_fixed": -4,
+      "qwen_rare_b1_minus_tfidf_rare_b1": -1,
+      "qwen_rare_b1_minus_vlad_deeper": 44,
+      "qwen_rare_b5_minus_tfidf_rare_b5": 0,
+      "qwen_rare_b5_minus_vlad_deeper": 44
+    }
+  ],
+  "decision": {
+    "rule": "Go to step 2 only if at equal N qwen is better than both tfidf and vlad_deeper on at least 4 out of 5 cutoffs.",
+    "qwen_best_vs_tfidf_best": {
+      "2": {
+        "wins": 4,
+        "losses": 1,
+        "ties": 0,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 19,
+            "b": 14,
+            "diff": 5
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 19,
+            "b": 11,
+            "diff": 8
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 20,
+            "b": 7,
+            "diff": 13
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 14,
+            "b": 8,
+            "diff": 6
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 8,
+            "b": 11,
+            "diff": -3
+          }
+        ]
+      },
+      "5": {
+        "wins": 3,
+        "losses": 2,
+        "ties": 0,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 44,
+            "b": 51,
+            "diff": -7
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 52,
+            "b": 40,
+            "diff": 12
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 48,
+            "b": 33,
+            "diff": 15
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 43,
+            "b": 36,
+            "diff": 7
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 21,
+            "b": 33,
+            "diff": -12
+          }
+        ]
+      },
+      "10": {
+        "wins": 2,
+        "losses": 3,
+        "ties": 0,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 93,
+            "b": 118,
+            "diff": -25
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 99,
+            "b": 93,
+            "diff": 6
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 97,
+            "b": 96,
+            "diff": 1
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 82,
+            "b": 95,
+            "diff": -13
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 46,
+            "b": 75,
+            "diff": -29
+          }
+        ]
+      }
+    },
+    "qwen_best_vs_vlad_deeper": {
+      "2": {
+        "wins": 0,
+        "losses": 5,
+        "ties": 0,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 19,
+            "b": 25,
+            "diff": -6
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 19,
+            "b": 25,
+            "diff": -6
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 20,
+            "b": 27,
+            "diff": -7
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 14,
+            "b": 25,
+            "diff": -11
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 8,
+            "b": 21,
+            "diff": -13
+          }
+        ]
+      },
+      "5": {
+        "wins": 1,
+        "losses": 4,
+        "ties": 0,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 44,
+            "b": 57,
+            "diff": -13
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 52,
+            "b": 55,
+            "diff": -3
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 48,
+            "b": 43,
+            "diff": 5
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 43,
+            "b": 44,
+            "diff": -1
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 21,
+            "b": 44,
+            "diff": -23
+          }
+        ]
+      },
+      "10": {
+        "wins": 2,
+        "losses": 3,
+        "ties": 0,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 93,
+            "b": 95,
+            "diff": -2
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 99,
+            "b": 87,
+            "diff": 12
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 97,
+            "b": 70,
+            "diff": 27
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 82,
+            "b": 83,
+            "diff": -1
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 46,
+            "b": 71,
+            "diff": -25
+          }
+        ]
+      }
+    },
+    "qwen_fixed_vs_tfidf_fixed": {
+      "2": {
+        "wins": 5,
+        "losses": 0,
+        "ties": 0,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 19,
+            "b": 4,
+            "diff": 15
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 19,
+            "b": 6,
+            "diff": 13
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 20,
+            "b": 2,
+            "diff": 18
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 14,
+            "b": 5,
+            "diff": 9
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 8,
+            "b": 5,
+            "diff": 3
+          }
+        ]
+      },
+      "5": {
+        "wins": 4,
+        "losses": 1,
+        "ties": 0,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 44,
+            "b": 26,
+            "diff": 18
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 52,
+            "b": 24,
+            "diff": 28
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 48,
+            "b": 25,
+            "diff": 23
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 43,
+            "b": 23,
+            "diff": 20
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 21,
+            "b": 23,
+            "diff": -2
+          }
+        ]
+      },
+      "10": {
+        "wins": 4,
+        "losses": 1,
+        "ties": 0,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 93,
+            "b": 79,
+            "diff": 14
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 99,
+            "b": 61,
+            "diff": 38
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 97,
+            "b": 66,
+            "diff": 31
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 82,
+            "b": 70,
+            "diff": 12
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 46,
+            "b": 50,
+            "diff": -4
+          }
+        ]
+      }
+    },
+    "qwen_rare_b1_vs_tfidf_rare_b1": {
+      "2": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 5,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 35,
+            "b": 35,
+            "diff": 0
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 28,
+            "b": 28,
+            "diff": 0
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 25,
+            "b": 25,
+            "diff": 0
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 31,
+            "b": 31,
+            "diff": 0
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 23,
+            "b": 23,
+            "diff": 0
+          }
+        ]
+      },
+      "5": {
+        "wins": 1,
+        "losses": 1,
+        "ties": 3,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 82,
+            "b": 82,
+            "diff": 0
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 70,
+            "b": 69,
+            "diff": 1
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 67,
+            "b": 67,
+            "diff": 0
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 77,
+            "b": 77,
+            "diff": 0
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 65,
+            "b": 66,
+            "diff": -1
+          }
+        ]
+      },
+      "10": {
+        "wins": 3,
+        "losses": 2,
+        "ties": 0,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 127,
+            "b": 126,
+            "diff": 1
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 117,
+            "b": 116,
+            "diff": 1
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 137,
+            "b": 136,
+            "diff": 1
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 131,
+            "b": 133,
+            "diff": -2
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 115,
+            "b": 116,
+            "diff": -1
+          }
+        ]
+      }
+    },
+    "qwen_rare_b1_vs_vlad_deeper": {
+      "2": {
+        "wins": 4,
+        "losses": 1,
+        "ties": 0,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 35,
+            "b": 25,
+            "diff": 10
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 28,
+            "b": 25,
+            "diff": 3
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 25,
+            "b": 27,
+            "diff": -2
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 31,
+            "b": 25,
+            "diff": 6
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 23,
+            "b": 21,
+            "diff": 2
+          }
+        ]
+      },
+      "5": {
+        "wins": 5,
+        "losses": 0,
+        "ties": 0,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 82,
+            "b": 57,
+            "diff": 25
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 70,
+            "b": 55,
+            "diff": 15
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 67,
+            "b": 43,
+            "diff": 24
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 77,
+            "b": 44,
+            "diff": 33
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 65,
+            "b": 44,
+            "diff": 21
+          }
+        ]
+      },
+      "10": {
+        "wins": 5,
+        "losses": 0,
+        "ties": 0,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 127,
+            "b": 95,
+            "diff": 32
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 117,
+            "b": 87,
+            "diff": 30
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 137,
+            "b": 70,
+            "diff": 67
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 131,
+            "b": 83,
+            "diff": 48
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 115,
+            "b": 71,
+            "diff": 44
+          }
+        ]
+      }
+    },
+    "qwen_rare_b5_vs_tfidf_rare_b5": {
+      "2": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 5,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 34,
+            "b": 34,
+            "diff": 0
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 26,
+            "b": 26,
+            "diff": 0
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 25,
+            "b": 25,
+            "diff": 0
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 32,
+            "b": 32,
+            "diff": 0
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 23,
+            "b": 23,
+            "diff": 0
+          }
+        ]
+      },
+      "5": {
+        "wins": 3,
+        "losses": 2,
+        "ties": 0,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 81,
+            "b": 83,
+            "diff": -2
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 71,
+            "b": 70,
+            "diff": 1
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 68,
+            "b": 67,
+            "diff": 1
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 76,
+            "b": 75,
+            "diff": 1
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 64,
+            "b": 66,
+            "diff": -2
+          }
+        ]
+      },
+      "10": {
+        "wins": 0,
+        "losses": 3,
+        "ties": 2,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 124,
+            "b": 126,
+            "diff": -2
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 117,
+            "b": 119,
+            "diff": -2
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 136,
+            "b": 137,
+            "diff": -1
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 132,
+            "b": 132,
+            "diff": 0
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 115,
+            "b": 115,
+            "diff": 0
+          }
+        ]
+      }
+    },
+    "qwen_rare_b5_vs_vlad_deeper": {
+      "2": {
+        "wins": 4,
+        "losses": 1,
+        "ties": 0,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 34,
+            "b": 25,
+            "diff": 9
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 26,
+            "b": 25,
+            "diff": 1
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 25,
+            "b": 27,
+            "diff": -2
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 32,
+            "b": 25,
+            "diff": 7
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 23,
+            "b": 21,
+            "diff": 2
+          }
+        ]
+      },
+      "5": {
+        "wins": 5,
+        "losses": 0,
+        "ties": 0,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 81,
+            "b": 57,
+            "diff": 24
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 71,
+            "b": 55,
+            "diff": 16
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 68,
+            "b": 43,
+            "diff": 25
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 76,
+            "b": 44,
+            "diff": 32
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 64,
+            "b": 44,
+            "diff": 20
+          }
+        ]
+      },
+      "10": {
+        "wins": 5,
+        "losses": 0,
+        "ties": 0,
+        "details": [
+          {
+            "cutoff": "2021-03-01",
+            "a": 124,
+            "b": 95,
+            "diff": 29
+          },
+          {
+            "cutoff": "2021-04-01",
+            "a": 117,
+            "b": 87,
+            "diff": 30
+          },
+          {
+            "cutoff": "2021-05-01",
+            "a": 136,
+            "b": 70,
+            "diff": 66
+          },
+          {
+            "cutoff": "2021-06-01",
+            "a": 132,
+            "b": 83,
+            "diff": 49
+          },
+          {
+            "cutoff": "2021-07-01",
+            "a": 115,
+            "b": 71,
+            "diff": 44
+          }
+        ]
+      }
+    },
+    "pass_by_N": {
+      "2": {
+        "qwen_beats_tfidf_on_n_cutoffs": 4,
+        "qwen_beats_vlad_deeper_on_n_cutoffs": 0,
+        "pass": false
+      },
+      "5": {
+        "qwen_beats_tfidf_on_n_cutoffs": 3,
+        "qwen_beats_vlad_deeper_on_n_cutoffs": 1,
+        "pass": false
+      },
+      "10": {
+        "qwen_beats_tfidf_on_n_cutoffs": 2,
+        "qwen_beats_vlad_deeper_on_n_cutoffs": 2,
+        "pass": false
+      }
+    },
+    "overall_pass_all_N": false,
+    "overall_pass_any_N": false,
+    "rare_pass_by_N": {
+      "b1": {
+        "2": {
+          "qwen_rare_b1_beats_tfidf_rare_b1_on_n_cutoffs": 0,
+          "qwen_rare_b1_beats_vlad_deeper_on_n_cutoffs": 4,
+          "pass": false
+        },
+        "5": {
+          "qwen_rare_b1_beats_tfidf_rare_b1_on_n_cutoffs": 1,
+          "qwen_rare_b1_beats_vlad_deeper_on_n_cutoffs": 5,
+          "pass": false
+        },
+        "10": {
+          "qwen_rare_b1_beats_tfidf_rare_b1_on_n_cutoffs": 3,
+          "qwen_rare_b1_beats_vlad_deeper_on_n_cutoffs": 5,
+          "pass": false
+        }
+      },
+      "b5": {
+        "2": {
+          "qwen_rare_b5_beats_tfidf_rare_b5_on_n_cutoffs": 0,
+          "qwen_rare_b5_beats_vlad_deeper_on_n_cutoffs": 4,
+          "pass": false
+        },
+        "5": {
+          "qwen_rare_b5_beats_tfidf_rare_b5_on_n_cutoffs": 3,
+          "qwen_rare_b5_beats_vlad_deeper_on_n_cutoffs": 5,
+          "pass": false
+        },
+        "10": {
+          "qwen_rare_b5_beats_tfidf_rare_b5_on_n_cutoffs": 0,
+          "qwen_rare_b5_beats_vlad_deeper_on_n_cutoffs": 5,
+          "pass": false
+        }
+      }
+    }
+  }
+}
