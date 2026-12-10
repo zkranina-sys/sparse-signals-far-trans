@@ -35,3 +35,9 @@ members/kodzaeva/final_cf/results/hw9_500/exploratory_subgroups.json
 members/kodzaeva/final_cf/historical/user_encoder.py
 members/kodzaeva/final_cf/historical/hw9_encoder.py
 members/kodzaeva/final_cf/historical/README.md
+members/kodzaeva/final_cf/SHORT_PAPER_FRAGMENT.md
+members/kodzaeva/final_cf/results/avito1000/C_official_metrics.json
+members/kodzaeva/final_cf/results/avito1000/D_official_metrics.json
+members/kodzaeva/final_cf/results/avito1000/verified_metrics.json
+members/kodzaeva/final_cf/verify_avito.py
+members/kodzaeva/final_cf/VERIFICATION.md
