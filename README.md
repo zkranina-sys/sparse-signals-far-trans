@@ -1,13 +1,34 @@
-# sparse-signals-far-trans
+# Sparse Signals — FAR-Trans AVITO
 
-> **FINAL DEFENCE SUBMISSION → [`FINAL_DEFENCE.md`](FINAL_DEFENCE.md).** The submitted method is in [`final/`](final/);
-> the official prediction file is [`final/outputs/predictions.csv`](final/outputs/predictions.csv)
-> (method `gbm_qwen_asset_encoder`, official nDCG@10 = 0.0726). Everything under `members/` is earlier individual homework.
+LLM4Rec (HSE, AVITO) — Filling the Gaps: Where LLMs Improve a Repeat-Purchase Recommender on FAR-Trans.
 
-LLM4Rec (HSE, AVITO) — Filling the Gaps: Where LLMs Improve a Repeat-Purchase Recommender on FAR-Trans
+**Team:** Maria Kodzaeva, Zlata Kranina, Vladislav Kutranov.
 
-## Individual contributions
+## Final AVITO submission — December 10, 2026
 
-- [Maria Kodzaeva — Session 1 study plan, baseline evidence and reproduction](members/kodzaeva/)
-- [Zlata Kranina — attribute-inference Item Encoder (Sessions 2–3)](members/kranina/)
-- [Vladislav Kutranov — Sessions 1–3 homework: research question, Duet hybrid, news ranker](members/kutranov/)
+The current final submission is available in [Sparse_Signals_AVITO_submission/](Sparse_Signals_AVITO_submission/).
+
+- [Final research paper (PDF)](Sparse_Signals_AVITO_submission/Sparse_Signals_AVITO_Final_Report_EN.pdf)
+- [Official predictions.csv](Sparse_Signals_AVITO_submission/predictions.csv)
+- [Source code and model artifacts](Sparse_Signals_AVITO_submission/code/)
+- [Reproducibility instructions](Sparse_Signals_AVITO_submission/README.md)
+
+### Final benchmark result
+
+- Method: `gbm_qwen_asset_encoder`
+- Official AVITO evaluation: 1,000 users
+- Recommendations: 10 per user
+- Total predictions: 10,000
+- Official all-user nDCG@10: **0.07152711071203341**
+
+## Individual research contributions
+
+- [Maria Kodzaeva](members/kodzaeva/) — Repeat-aware Collaborative Filtering, LLM User Encoder, official AVITO evaluation and independent verification.
+- [Zlata Kranina](members/kranina/) — Personalized PageRank, LLM asset embeddings, candidate generation and controlled experiments.
+- [Vladislav Kutranov](members/kutranov/) — LightGBM ranking, Qwen Asset Encoder, final model and official benchmark evaluation.
+
+Individual homework and research materials are preserved under `members/`.
+
+## Previous project materials
+
+Earlier reports and predictions are retained for reference. For the current official AVITO submission, please use the files in `Sparse_Signals_AVITO_submission/` linked above.
