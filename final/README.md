@@ -1,5 +1,33 @@
 > **This folder is the team's final defence submission** (method `gbm_qwen_asset_encoder`). Index of files and the official result in English: [`../FINAL_DEFENCE.md`](../FINAL_DEFENCE.md). The original README below is in Russian.
 
+
+## Обновление 10.12.2026 — официальный прогон AVITO (1 000 пользователей)
+
+Для пакета `FAR_Trans_AVITO_Final_vF` тот же замороженный метод запущен один раз на 1 000 официальных пользователях AVITO
+(149 с покупками). Файл для сдачи — `outputs/predictions.csv` (10 000 строк, sha256
+e184e5d7356e936c5de81284c17213a5d48d34936e4e479db97139a58e95ec2f), официальный скрипт: nDCG@10 = 0.07152711071203341.
+Статья AVITO: `report/Sparse_Signals_AVITO_Final_Report_EN.pdf`.
+
+| Метод (1 000 польз. AVITO) | nDCG@10, все | покупатели |
+|---|---|---|
+| **gbm_qwen_asset_encoder (сдаётся)** | **0.07153** | 0.4800 |
+| контроль TF-IDF | 0.07278 | 0.4885 |
+| без текста | 0.07110 | 0.4772 |
+| Latest Buy | 0.06558 | 0.4401 |
+| LLM Encoder курса (цель) | 0.06526 | 0.4380 |
+
+Сдаваемый − Encoder курса: +0.0063 [+0.0021; +0.0107], p = 0.033 — требуемая цель (обойти Encoder) выполнена.
+Абляция: LLM-признаки значимой прибавки не дают, выигрыш — от бустинга на поведенческих признаках.
+
+Запуск AVITO (рядом `../Data FAR-Trans` и `../FAR_Trans_AVITO_Final`):
+```bash
+python3 run_avito.py final
+python3 ../FAR_Trans_AVITO_Final/avito_final_evaluate.py --data-dir "../Data FAR-Trans" --predictions outputs/predictions.csv
+```
+Метрики AVITO и контроли: `outputs/avito/`. Прогон FKN (500 польз., 0.0726) и dev-эксперименты ниже остаются как данные разработки.
+
+---
+
 # FAR-Trans: финальный метод (FKN / AVITO)
 
 Статус 05.12.2026: метод заморожен, официальный прогон по пакету `FAR_Trans_FKN_Final` выполнен один раз.
@@ -26,7 +54,7 @@
 | `rules.py`, `blend.py` | правила Latest buy; смешивание с оценками дообученной LLM (задел, не использован) |
 | `tests/test_no_future.py` | признаки не меняются, если удалить все строки с датой ≥ среза |
 | `emb/` | тексты активов, векторы Qwen (`llm.npz`, 833 × 2560), манифест энкодера, счётчики TF-IDF |
-| `outputs/predictions.csv` | официальный файл, 5 000 строк, sha256 2f4fe216a95636f225ab4487f5392a3eb031ea603ba7160df6f551c1123232eb |
+| `outputs/predictions.csv` | официальный файл AVITO, 10 000 строк (1 000 польз.), sha256 e184e5d7356e936c5de81284c17213a5d48d34936e4e479db97139a58e95ec2f; прежний FKN-файл (5 000 строк) заменён |
 | `outputs/final_config.json` | замороженная конфигурация: признаки, параметры, хэши кода, векторов и модели |
 | `outputs/gbm_final_2021-09-01.txt` | финальная модель; `gbm_ctrl_*`, `gbm_none_*` — отчётные контроли (TF-IDF, без текста) |
 | `outputs/official_*.json`, `report_*.csv` | официальные метрики, время, отчётные сравнения |
