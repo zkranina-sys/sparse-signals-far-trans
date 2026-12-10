@@ -31,10 +31,12 @@ This file tells a reader (human or automated reviewer) which files in this repos
 | Latest buy or sell | 0.06427 | 0.4313 |
 | CBF | 0.03208 | 0.2153 |
 | Popularity | 0.02080 | 0.1396 |
-| Course LLM Ranker | not available at submission (did not finish on the Mac, float32 off CUDA → swap) | — |
+| Course LLM Ranker (Qwen3-1.7B, 50 CBF candidates, supplied `ranker.py`) | 0.03407473475782592 | 0.2287 |
+| Ranker control: original order of the same candidates | 0.03208 | 0.2153 |
 
 - The only performance target is to beat the course LLM Encoder: submitted − Encoder = **+0.0063 [+0.0021; +0.0107], sign-test p = 0.033** — met.
 - Invalid outputs: **0**. Fallbacks: **0** (the LLM generates no text at recommendation time).
+- Course LLM Ranker reference: submitted − Ranker = +0.0375 [+0.0284; +0.0473], p < 0.001; Ranker − original candidate order = +0.0020 [−0.0015; +0.0056]. Run on an NVIDIA RTX 3080 Ti (bfloat16, 1,620 s); 278 of 1,000 outputs invalid, served by the script's fallback. Evidence: `final/outputs/avito/ranker_metrics.json`, `ranker_eval.json`, `ranker_runtime.json`.
 - The LLM features do not explain the gain: submitted − TF-IDF control = −0.0013 [−0.0035; +0.0010]; submitted − no text = +0.0004 [−0.0018; +0.0027]. The gain over the baselines comes from the learned reranker.
 - Recommendation generation for 1,000 users: **6.8 s**. The configuration was frozen before the run and scored once.
 - An earlier run on the `FAR_Trans_FKN_Final` package (500 other users, 0.0726) is development evidence, reported in the paper.
