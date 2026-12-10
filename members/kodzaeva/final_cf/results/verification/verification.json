@@ -1,0 +1,24 @@
+{
+  "errors": [],
+  "checks": {
+    "checks": 12000
+  },
+  "eligible": 767,
+  "truth_nonempty": 62,
+  "fallback_counts": {
+    "short_history": 340,
+    "valid": 154,
+    "invalid_fallback": 6
+  },
+  "cache_imports": 37,
+  "wrong_repeat_counterfactual_different_rankings": 142,
+  "issues": [
+    "HW9-500 manifest scope=\"full teaching cohort\" is wrong; actual cohort is frozen HW9 development500. Not changed.",
+    "additional400 is previously used development, not a fresh holdout; subgroup contrast follows a negative teaching100 result.",
+    "Order diagnostics cannot distinguish prompt position effects from ISIN/item composition."
+  ],
+  "leakage_scope": "Input history and S independently rebuilt solely from retained pre-cut transactions/as-of metadata/prices. Prediction formulas reconstructed without truth; future rows used only for independent truth. This is artifact/code consistency evidence, not proof about unavailable historical execution.",
+  "excluded": {
+    "negative_ids": 38019
+  }
+}

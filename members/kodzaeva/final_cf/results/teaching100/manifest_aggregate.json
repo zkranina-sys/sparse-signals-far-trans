@@ -1,0 +1,12 @@
+{
+  "cache_hits": 2,
+  "calls": 35,
+  "complete": true,
+  "counts": {
+    "invalid_fallback": 1,
+    "short_history": 63,
+    "valid": 36
+  },
+  "elapsed_seconds": 282.8911541250054,
+  "scope": "full teaching cohort"
+}

@@ -1,0 +1,9 @@
+{
+  "original_scope": "full teaching cohort",
+  "correct_scope": "previously frozen HW9 development500; not new team development",
+  "cohort_size": 500,
+  "cutoff": "2021-06-01",
+  "end_exclusive": "2021-07-01",
+  "original_manifest_sha256": "9cbc81b744dae7528e46698a03f7e2f2bf6f76386d34bb9bd41a93fcd4b785e6",
+  "note": "Original manifest and all numerical results preserved. Aggregate copies omit user IDs. Future runner scope now follows config. Archived runner under private outputs/source_before_publication reproduces original cache bindings."
+}

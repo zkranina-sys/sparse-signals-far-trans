@@ -1,0 +1,17 @@
+{
+  "team_commit": "6eb3e292dc3f6e3cb52e8886672ded6c199a2d4a",
+  "cutoff": "2021-06-01",
+  "end_exclusive": "2021-07-01",
+  "horizon_days": 30,
+  "selection": "first warm as-of-profile users by (sha256(42:uid),uid)",
+  "users_sha256": {
+    "100": "0b2d6c76c83999183c7aa4129800c26f50953424be2865cabb5bbe5a64ca0d40",
+    "500": "d1a12da771ca2618de74d996a1a10dba27f4213ee319fd60d47a56e7430ad3e5"
+  },
+  "data_sha256": {
+    "transactions.csv": "358871fa1311a802799df86e56c3d633513566965b01412d058e0f8fbe6cd54b",
+    "asset_information.csv": "33f9897b14087068fba53a0bc9e24a0031b096bd3ad3e977e534153f29b7a590",
+    "customer_information.csv": "c4ad52ebca90e32bf3df5eb64f362b7a3437b77d978b22627cc46927fe7064af",
+    "close_prices.csv": "6ba1fe8390b31dfb3ab4e3e824910f9e8da4684cb6074cdb82eb6422a323656d"
+  }
+}

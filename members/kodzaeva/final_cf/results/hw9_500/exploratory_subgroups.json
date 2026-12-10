@@ -1,0 +1,179 @@
+{
+  "analysis": "exploratory; unadjusted subgroup intervals; no tuning or new inference",
+  "bootstrap": {
+    "resamples": 20000,
+    "seed": 42,
+    "method": "paired user percentile 2.5/97.5"
+  },
+  "length_definition": "distinct retained eligible historical Buy assets",
+  "length_groups": {
+    "0-3": {
+      "users": 340,
+      "nonempty_truth": 14,
+      "means": {
+        "B_cf": 0.009194106683093745,
+        "C_cf_repeat": 0.020659802674983706,
+        "D_cf_repeat": 0.020659802674983706
+      },
+      "paired": {
+        "delta": 0.0,
+        "wins": 0,
+        "ties": 340,
+        "losses": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "4-7": {
+      "users": 101,
+      "nonempty_truth": 19,
+      "means": {
+        "B_cf": 0.043513153707947935,
+        "C_cf_repeat": 0.08746442334647568,
+        "D_cf_repeat": 0.08654423315084149
+      },
+      "paired": {
+        "delta": -0.0009201901956341954,
+        "wins": 6,
+        "ties": 91,
+        "losses": 4,
+        "ci95": [
+          -0.011618056943635375,
+          0.008898142926143562
+        ]
+      }
+    },
+    "8-15": {
+      "users": 40,
+      "nonempty_truth": 15,
+      "means": {
+        "B_cf": 0.09238462021730867,
+        "C_cf_repeat": 0.09563345467820802,
+        "D_cf_repeat": 0.1024583014883568
+      },
+      "paired": {
+        "delta": 0.00682484681014877,
+        "wins": 4,
+        "ties": 35,
+        "losses": 1,
+        "ci95": [
+          -0.0025266582987737455,
+          0.018545319688298156
+        ]
+      }
+    },
+    "16+": {
+      "users": 19,
+      "nonempty_truth": 14,
+      "means": {
+        "B_cf": 0.18030735679756796,
+        "C_cf_repeat": 0.3012687384835677,
+        "D_cf_repeat": 0.3070548675670826
+      },
+      "paired": {
+        "delta": 0.005786129083514895,
+        "wins": 4,
+        "ties": 12,
+        "losses": 3,
+        "ci95": [
+          -0.010313829814369636,
+          0.025669123298481828
+        ]
+      }
+    }
+  },
+  "truth_type_definition": "Repeat = eligible truth intersect pre-cut Buy history; new = eligible truth minus history. Original Top10 remains unchanged. Binary nDCG uses category-specific relevance and category-specific IDCG. all500 includes zero for no category truth; conditional_nonempty uses only users with that category truth. Category nDCGs are not additive.",
+  "truth_types": {
+    "repeat": {
+      "truth_assets": 83,
+      "all500": {
+        "users": 500,
+        "nonempty_truth": 41,
+        "means": {
+          "B_cf": 0.018433039407608903,
+          "C_cf_repeat": 0.04846073501237152,
+          "D_cf_repeat": 0.04877320187195858
+        },
+        "paired": {
+          "delta": 0.00031246685958706864,
+          "wins": 10,
+          "ties": 482,
+          "losses": 8,
+          "ci95": [
+            -0.0012473515957735954,
+            0.001956142344829073
+          ]
+        }
+      },
+      "conditional_nonempty": {
+        "users": 41,
+        "nonempty_truth": 41,
+        "means": {
+          "B_cf": 0.22479316350742565,
+          "C_cf_repeat": 0.5909845733216038,
+          "D_cf_repeat": 0.5947951447799827
+        },
+        "paired": {
+          "delta": 0.0038105714583788848,
+          "wins": 10,
+          "ties": 23,
+          "losses": 8,
+          "ci95": [
+            -0.015346930224498012,
+            0.023219411625174657
+          ]
+        }
+      }
+    },
+    "new": {
+      "truth_assets": 70,
+      "all500": {
+        "users": 500,
+        "nonempty_truth": 36,
+        "means": {
+          "B_cf": 0.014302951312683493,
+          "C_cf_repeat": 0.00830084372977256,
+          "D_cf_repeat": 0.008702013490627892
+        },
+        "paired": {
+          "delta": 0.0004011697608553316,
+          "wins": 4,
+          "ties": 495,
+          "losses": 1,
+          "ci95": [
+            -0.0015282813962842307,
+            0.002183030004652004
+          ]
+        }
+      },
+      "conditional_nonempty": {
+        "users": 36,
+        "nonempty_truth": 36,
+        "means": {
+          "B_cf": 0.19865210156504853,
+          "C_cf_repeat": 0.11528949624684112,
+          "D_cf_repeat": 0.12086129848094296
+        },
+        "paired": {
+          "delta": 0.005571802234101828,
+          "wins": 4,
+          "ties": 31,
+          "losses": 1,
+          "ci95": [
+            -0.022476614442759456,
+            0.030309172678775087
+          ]
+        }
+      }
+    }
+  },
+  "historical_compatibility": {
+    "original_runner_sha256": "40e8cd934bf545a05c21391f2170220af4e7e64d221d76fbb23572d206835396",
+    "helper_sha256": "093f92b2828c5d4b19e24af9e05d10c9502f5657028bab53dd5a45156ee212b9",
+    "completed_cache_records": 160,
+    "static_checks_passed": true,
+    "note": "No runner executed; no new inference. Keep original bundle and run directory unchanged."
+  }
+}
