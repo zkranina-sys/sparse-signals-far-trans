@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+outputs/
+teaching_smoke.json
+hw9_dev500.json
+*.log

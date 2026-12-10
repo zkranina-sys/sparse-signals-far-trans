@@ -1,0 +1,14 @@
+{
+  "valid": 154,
+  "uniform": 33,
+  "uniform_fraction": 0.21428571428571427,
+  "uniform_tolerance": 1e-10,
+  "nonuniform": 121,
+  "mean_weighted_position_minus_half": 0.03585783693845908,
+  "nonuniform_mean_weighted_position_minus_half": 0.04563724701258428,
+  "first_max_fractional_credit": 0.06893698121367679,
+  "last_max_fractional_credit": 0.2940452063219019,
+  "mean_random_max_credit": 0.16052856549440397,
+  "note": "Hxx follow ascending ISIN, not recency. Positive weighted-position shift means later keys. Association cannot establish causal position bias without permuted prompts. Permutation p is exploratory and confounds actual asset characteristics.",
+  "nonuniform_order_association_permutation_p_two_sided": 9.999000099990002e-05
+}

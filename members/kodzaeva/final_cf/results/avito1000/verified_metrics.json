@@ -1,0 +1,199 @@
+{
+  "errors": [],
+  "checks": 28346,
+  "protocol": {
+    "users": 1000,
+    "eligible": 785,
+    "cutoff": "2021-09-01",
+    "end_exclusive": "2021-10-31",
+    "nonempty": 149
+  },
+  "fallback_users": 738,
+  "status_counts": {
+    "short_history": 723,
+    "valid": 262,
+    "invalid_fallback": 15
+  },
+  "bootstrap": {
+    "resamples": 20000,
+    "seed": 42,
+    "method": "paired user percentile 2.5/97.5"
+  },
+  "groups": {
+    "all1000": {
+      "users": 1000,
+      "nonempty_truth": 149,
+      "C": 0.06565360962090926,
+      "D": 0.06566300312196878,
+      "delta": 9.393501059531268e-06,
+      "wins": 27,
+      "ties": 957,
+      "losses": 16,
+      "ci95": [
+        -0.0017059382277662587,
+        0.001631482855724946
+      ]
+    },
+    "valid_LLM": {
+      "users": 262,
+      "nonempty_truth": 97,
+      "C": 0.16728338868870804,
+      "D": 0.16731924174618718,
+      "delta": 3.585305747912729e-05,
+      "wins": 27,
+      "ties": 219,
+      "losses": 16,
+      "ci95": [
+        -0.006549786238425491,
+        0.006150710338569003
+      ]
+    },
+    "nonempty_truth": {
+      "users": 149,
+      "nonempty_truth": 149,
+      "C": 0.4406282524893238,
+      "D": 0.4406912961205959,
+      "delta": 6.304363127202211e-05,
+      "wins": 27,
+      "ties": 106,
+      "losses": 16,
+      "ci95": [
+        -0.01145361947844793,
+        0.010831738535316379
+      ]
+    },
+    "valid_LLM_nonempty": {
+      "users": 97,
+      "nonempty_truth": 97,
+      "C": 0.45183760656125266,
+      "D": 0.45193444677836125,
+      "delta": 9.684021710857176e-05,
+      "wins": 27,
+      "ties": 54,
+      "losses": 16,
+      "ci95": [
+        -0.017814333766250332,
+        0.01643069121669946
+      ]
+    },
+    "history_0_3": {
+      "users": 723,
+      "nonempty_truth": 43,
+      "C": 0.026940082697215574,
+      "D": 0.026940082697215574,
+      "delta": 0.0,
+      "wins": 0,
+      "ties": 723,
+      "losses": 0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "history_4_7": {
+      "users": 155,
+      "nonempty_truth": 37,
+      "C": 0.10616676448121219,
+      "D": 0.10702106958757522,
+      "delta": 0.0008543051063630551,
+      "wins": 6,
+      "ties": 146,
+      "losses": 3,
+      "ci95": [
+        -0.0053970541881551105,
+        0.006210589501670637
+      ]
+    },
+    "history_8_15": {
+      "users": 84,
+      "nonempty_truth": 42,
+      "C": 0.224479409270636,
+      "D": 0.22831017072880955,
+      "delta": 0.003830761458173515,
+      "wins": 13,
+      "ties": 67,
+      "losses": 4,
+      "ci95": [
+        -0.009968839319860569,
+        0.017493724355219162
+      ]
+    },
+    "history_16plus": {
+      "users": 38,
+      "nonempty_truth": 27,
+      "C": 0.2858897620395021,
+      "D": 0.27418429485757273,
+      "delta": -0.011705467181929408,
+      "wins": 8,
+      "ties": 21,
+      "losses": 9,
+      "ci95": [
+        -0.03553389255624845,
+        0.005080360560669248
+      ]
+    }
+  },
+  "position": {
+    "valid": 262,
+    "uniform": 64,
+    "uniform_fraction": 0.24427480916030533,
+    "tolerance": 1e-10,
+    "mean_weighted_normalized_position": 0.5298871009366465,
+    "nonuniform_mean_weighted_normalized_position": 0.5395475780070776,
+    "first_key_max_fractional_credit": 0.08413495743071965,
+    "last_key_max_fractional_credit": 0.2642876291864449,
+    "random_position_max_reference": 0.15427826563153846,
+    "nonuniform_order_association_permutation_p_two_sided": 9.999000099990002e-05,
+    "interpretation": "Exploratory association only. Hxx are actual ascending-ISIN input order, confounding position with asset/frequency/recency. No permuted prompts or new model inference; cannot establish causal bias."
+  },
+  "comparison": {
+    "HW9_500": {
+      "users": 500,
+      "cutoff": "2021-06-01",
+      "horizon_days": 30,
+      "nonempty": 62,
+      "C": 0.05081536777160923,
+      "D": 0.05139535000207658,
+      "paired": {
+        "mean_delta": 0.0005799822304673601,
+        "wins": 14,
+        "ties": 478,
+        "losses": 8,
+        "ci95": [
+          -0.0018197328462292136,
+          0.002869966191573924
+        ],
+        "resamples": 20000,
+        "seed": 42
+      }
+    },
+    "AVITO_1000": {
+      "cutoff": "2021-09-01",
+      "horizon_days": 60,
+      "users": 1000,
+      "nonempty_truth": 149,
+      "C": 0.06565360962090926,
+      "D": 0.06566300312196878,
+      "delta": 9.393501059531268e-06,
+      "wins": 27,
+      "ties": 957,
+      "losses": 16,
+      "ci95": [
+        -0.0017059382277662587,
+        0.001631482855724946
+      ]
+    },
+    "note": "Different cohorts/cutoffs/horizons, so absolute scores are not a controlled cross-protocol improvement."
+  },
+  "runtime": {
+    "process_seconds": 2311.178188666003,
+    "unique_recorded_generation_seconds": 2278.938657871826
+  },
+  "issues": [
+    "Official point gain is tiny; interpret paired CI, not the rounded ordering.",
+    "Subgroups are exploratory, unadjusted for multiple comparisons; small strata are unstable.",
+    "64 uniform valid outputs are genuine model responses, not validation fallback.",
+    "Position association cannot establish causal position bias without counterfactual prompt orders.",
+    "Saved-artifact consistency and pre-cut reconstruction do not prove unrecorded historical execution details."
+  ]
+}
