@@ -1,0 +1,40 @@
+{
+  "evidence_snapshot": "5fb085641742e3feb17342ec7e55ff60274bf2ca",
+  "official_evaluator": {
+    "method": "gbm_qwen_asset_encoder",
+    "protocol_sha256": "ed65b0fe223f6c0821d98e7a6bd4fa2cc419d1485d69bab4c49b090348e84b76",
+    "predictions_sha256": "e184e5d7356e936c5de81284c17213a5d48d34936e4e479db97139a58e95ec2f",
+    "excluded_rows": {
+      "reconstructed_initial_position_rows": 38019
+    },
+    "metrics": {
+      "users": 1000,
+      "nonempty_truth_users": 149,
+      "empty_truth_users": 851,
+      "ndcg_at_10": 0.07152711071203341,
+      "ndcg_at_10_nonempty": 0.48004772289955305
+    }
+  },
+  "independent_verifier": {
+    "verification": "independent standard-library reconstruction; no course evaluator imports",
+    "method": "gbm_qwen_asset_encoder",
+    "protocol_sha256": "ed65b0fe223f6c0821d98e7a6bd4fa2cc419d1485d69bab4c49b090348e84b76",
+    "predictions_sha256": "e184e5d7356e936c5de81284c17213a5d48d34936e4e479db97139a58e95ec2f",
+    "source_hashes_match": true,
+    "user_list_hash_match": true,
+    "excluded_rows": {
+      "reconstructed_initial_position_rows": 38019
+    },
+    "rows": 10000,
+    "eligible_assets": 785,
+    "users": 1000,
+    "nonempty_truth_users": 149,
+    "empty_truth_users": 851,
+    "all_ranks_complete_distinct_eligible": true,
+    "ndcg_at_10": 0.07152711071203341,
+    "ndcg_at_10_nonempty": 0.48004772289955305,
+    "scope": "CSV and frozen protocol only; no model training or inference; no validation of historical model selection"
+  },
+  "absolute_delta_all_user": 0.0,
+  "matches_at_1e_12": true
+}
