@@ -10,7 +10,9 @@ import features
 class NoFuture(unittest.TestCase):
     def test_truncation_invariance(self):
         D = Data()
-        users = (PKG / 'users.txt').read_text().split()
+        # users of the AVITO package if it is present (the official cohort), otherwise of the earlier FKN package
+        avito = Path(__file__).resolve().parents[2] / 'FAR_Trans_AVITO_Final' / 'users.txt'
+        users = (avito if avito.exists() else PKG / 'users.txt').read_text().split()
         for cutoff, us in ((OFFICIAL_CUTOFF, users), ('2021-05-01', users[:200])):
             c = day(cutoff)
             full, _ = features.build(D, cutoff, users=us, labels=False)

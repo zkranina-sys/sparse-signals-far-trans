@@ -1,0 +1,5 @@
+# Environment of the official AVITO run (recorded in outputs/avito/run_final.json): Python 3.13.18, Linux x86_64.
+# Enough to regenerate outputs/predictions.csv from the committed model and vectors, and to retrain the model.
+numpy==2.5.3
+pandas==3.0.5
+lightgbm==4.7.0

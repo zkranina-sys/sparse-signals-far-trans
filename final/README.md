@@ -43,15 +43,22 @@ LightGBM lambdarank (300 деревьев, 63 листа, lr 0.06, seed 0, де�
 | `outputs/avito/` | предсказания, контроли и метрики прогона AVITO |
 | `outputs/avito/baseline_predictions.csv` | предсказания бейзлайнов курса на тех же 1 000 пользователях, 80 000 строк (8 методов × 10 000): `popularity`, `cbf`, `latest_buy`, `latest_buy_or_sell`, `latest_original_text_fill`, `latest_llm_encoder_fill` (LLM Encoder курса), `candidate_order_first10`, `llmrank` (LLM Ranker курса). Получены скриптами курса, не нашим кодом; оценка одного метода: `avito_final_evaluate.py --predictions outputs/avito/baseline_predictions.csv --method llmrank` |
 | `report/` | статья AVITO (PDF) и скрипт её сборки |
+| `REPRODUCIBILITY.md`, `verify.py`, `requirements.txt` | что и как воспроизводится, проверка хэшей, версии пакетов |
+| `llm/requirements-encoder.txt`, `emb/llm_environment.json` | окружение прогона энкодера Qwen |
 
-## Запуск (Python 3.10+, numpy, pandas, lightgbm 4.7)
-Рядом должны лежать `../Data FAR-Trans` (CSV FAR-Trans) и `../FAR_Trans_AVITO_Final` (пакет курса).
+## Запуск
+Полная инструкция, окружение и пределы воспроизводимости: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
+Окружение официального прогона: Python 3.13.18, numpy 2.5.3, pandas 3.0.5, lightgbm 4.7.0 (`requirements.txt`).
+Рядом должны лежать `../Data FAR-Trans` (CSV FAR-Trans) и `../FAR_Trans_AVITO_Final` (распакованный пакет курса).
 ```bash
-python3 run_avito.py final      # -> outputs/avito/predictions.csv (и копия outputs/predictions.csv)
+python3 verify.py               # хэши замороженных файлов и сдаваемого predictions.csv, данные не нужны
+python3 run_avito.py final      # -> outputs/avito/predictions.csv и outputs/predictions.csv
 python3 ../FAR_Trans_AVITO_Final/avito_final_evaluate.py --data-dir "../Data FAR-Trans" --predictions outputs/predictions.csv
+python3 tests/test_no_future.py
 ```
-Переобучение с нуля — `gbm.py train --val 2021-09-01 --tag final --drop tfidf_prof,tfidf_rprof,tfidf_max` после `build_cache.py`;
-векторы Qwen — `llm/encode_assets.py` (нужны torch и transformers).
+Переобучение с нуля: `build_cache.py`, затем `gbm.py train --val 2021-09-01 --tag final --drop tfidf_prof,tfidf_rprof,tfidf_max`.
+Векторы Qwen: `llm/encode_assets.py`, окружение в `llm/requirements-encoder.txt` и `emb/llm_environment.json`
+(Apple M3 Pro, mps, float16, torch 2.11.0, transformers 4.57.6). Векторы закоммичены, пересчитывать их не нужно.
 
 ## Не входит в репозиторий
 Данные FAR-Trans, кэш таблиц кандидатов, промежуточные модели dev-срезов, логи сессий с ИИ.

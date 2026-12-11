@@ -57,6 +57,8 @@ def main(tag):
            'env': {'python': platform.python_version(), 'machine': platform.machine(),
                    'lightgbm': lightgbm.__version__, 'numpy': numpy.__version__, 'pandas': pandas.__version__}}
     (OUT / f'run_{tag}.json').write_text(json.dumps(rec, indent=1))
+    if tag == 'final':  # the submitted file lives one level up; keep it identical to the fresh run
+        (ROOT / 'outputs' / 'predictions.csv').write_bytes(out.read_bytes())
     print(json.dumps(rec))
 
 

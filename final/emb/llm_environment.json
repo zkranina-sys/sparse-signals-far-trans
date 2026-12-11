@@ -1,0 +1,20 @@
+{
+ "what": "Environment of the run that produced emb/llm.npz (llm/encode_assets.py). emb/llm_manifest.json is the manifest written by that run and is left unchanged.",
+ "run": {"start": "2026-12-04 03:22:49 MSK", "finish": "2026-12-04 03:26:03 MSK", "seconds": 159},
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+ "weights_source": "local Hugging Face cache, HF_HUB_OFFLINE=1",
+ "hardware": "Apple MacBook Pro, M3 Pro, 18 GB",
+ "device": "mps",
+ "dtype": "float16 (hidden states cast to float32 before pooling)",
+ "batch_size": 8,
+ "max_length": 128,
+ "padding_side": "right",
+ "pooling": "attention-mask mean of last hidden states",
+ "python": "3.13.1",
+ "packages": {"torch": "2.11.0", "transformers": "4.57.6", "tokenizers": "0.22.2", "safetensors": "0.8.0", "huggingface_hub": "0.36.2", "numpy": "2.5.5"},
+ "how_versions_were_recorded": "Read on 11 Dec 2026 from the virtual environment the run script used; its packages were installed on 18 Nov 2026 and not changed since. The run itself did not log package versions.",
+ "inputs": {"emb/asset_texts.json": "dd4fa253e11b19ae9df11c1f08e15d9cf1300eba2081e6600f141701d3e35df2"},
+ "outputs": {"emb/llm.npz": "93abe0bae9f5271019883b1ced7a905496fae692c7e587f81078e9be5f2b43a3"},
+ "bit_exactness": "Not guaranteed on other hardware or library versions: float16 arithmetic on mps differs from cuda and cpu in the last digits. The committed emb/llm.npz is the frozen artifact; the pipeline refuses to run if its hash differs."
+}
