@@ -17,7 +17,7 @@ This file tells a reader (human or automated reviewer) which files in this repos
 | Final model | [`final/outputs/gbm_final_2021-09-01.txt`](final/outputs/gbm_final_2021-09-01.txt) |
 | LLM asset vectors | [`final/emb/llm.npz`](final/emb/llm.npz), manifest [`final/emb/llm_manifest.json`](final/emb/llm_manifest.json) |
 | README with commands | [`final/README.md`](final/README.md) |
-| **Paper (PDF)** | [`final/report/Sparse_Signals_AVITO_Final_Report_EN.pdf`](final/report/Sparse_Signals_AVITO_Final_Report_EN.pdf) |
+| **Paper (PDF)** | [`final/report/Sparse_Signals_AVITO_Final_Report_EN.pdf`](final/report/Sparse_Signals_AVITO_Final_Report_EN.pdf) — team paper: research question, method, official results, all members' studies (section 3.3), failure cases, input fields (Appendix A), encoder example (Appendix B) |
 
 ## 2. Official result (package `FAR_Trans_AVITO_Final_vF`, cutoff 2021-09-01, 60-day window, 1,000 users, 149 with purchases)
 
@@ -74,15 +74,15 @@ Retraining from scratch (model already committed): `build_cache.py`, then
 |---|---|
 | `members/kutranov/hw1`, `hw2`, `hw3` | Kutranov's individual homework for Sessions 1–3. Development studies, cited in the paper |
 | `members/kutranov/final_avito` | Copy of the AVITO final run (same as `final/`) in Kutranov's member folder |
-| `members/kranina/hw2`, `hw3` | Kranina's individual homework: attribute-inference Item Encoder |
-| `members/kodzaeva/` | Kodzaeva's individual homework: history-weight User Encoder, audit |
+| `members/kranina/hw2`, `hw3`, `final_ppr` | Kranina's studies: attribute-inference Item Encoder; PPR candidate generator with Qwen edges (paper section 3.3) |
+| `members/kodzaeva/`, `members/kodzaeva/final_cf` | Kodzaeva's studies: LLM history re-weighting User Encoder, incl. its own official AVITO-1,000 comparison C/D (paper section 3.3) |
 
-None of the homework methods was run on the official set. They are development evidence only.
+Only Kodzaeva's C/D comparison was also run on the official AVITO set (as an individual study, not as the team submission); the other studies are development evidence.
 
 ## 6. Contributions
 
 - **Vladislav Kutranov** — submitted method (`final/`), AVITO official run, final LLM-interpretation and news study, news-ranker and prompt-rules experiments.
-- **Zlata Kranina** — team repository and theme; attribute-inference study (`members/kranina/`).
-- **Maria Kodzaeva** — common control and baseline accounting; history-weight study and independent audit (`members/kodzaeva/`).
+- **Zlata Kranina** — team repository and theme; attribute-inference study and PPR candidate-generator study (`members/kranina/`).
+- **Maria Kodzaeva** — LLM history re-weighting study with matched numeric control, official AVITO-1,000 run and independent verification (`members/kodzaeva/final_cf`); common control and baseline accounting.
 
 AI assistance (Claude, OpenCode/Codex) is disclosed in the paper. FAR-Trans data and AI-session logs are not committed.
