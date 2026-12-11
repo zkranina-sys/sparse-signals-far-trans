@@ -19,7 +19,8 @@ This file tells a reader (human or automated reviewer) which files in this repos
 | README with commands | [`final/README.md`](final/README.md) |
 | Reproducibility | [`final/REPRODUCIBILITY.md`](final/REPRODUCIBILITY.md), [`final/verify.py`](final/verify.py), [`final/requirements.txt`](final/requirements.txt) |
 | Course baseline predictions | [`final/outputs/avito/baseline_predictions.csv`](final/outputs/avito/baseline_predictions.csv) — 8 course methods × 10,000 rows, including the LLM Encoder and the LLM Ranker |
-| **Paper (PDF)** | [`final/report/Sparse_Signals_AVITO_Final_Report_EN.pdf`](final/report/Sparse_Signals_AVITO_Final_Report_EN.pdf) — team paper: research question, method, official results, all members' studies (section 3.3), failure cases, input fields (Appendix A), encoder example (Appendix B) |
+| **Paper (PDF)** | [`final/report/Sparse_Signals_AVITO_Final_Report_EN.pdf`](final/report/Sparse_Signals_AVITO_Final_Report_EN.pdf) — team paper (merged version of 11 Dec): research question and decision rule, protocol, submitted method and official results, the three members' studies (sections 4–6), failure case, limitations, reproducibility and credit (section 7). HTML source next to it |
+| Supplementary appendix (PDF) | [`final/report/Sparse_Signals_AVITO_Appendix_EN.pdf`](final/report/Sparse_Signals_AVITO_Appendix_EN.pdf) — separate file: the 59 input fields (Appendix A) and a worked encoder example (Appendix B) |
 
 ## 2. Official result (package `FAR_Trans_AVITO_Final_vF`, cutoff 2021-09-01, 60-day window, 1,000 users, 149 with purchases)
 
@@ -47,6 +48,7 @@ This file tells a reader (human or automated reviewer) which files in this repos
 
 Model: `Qwen/Qwen3-4B-Instruct-2507`, revision `cdbee75f17c01a7cc42f958dc650907174af0554`, fp16, mean of last
 hidden states. Dependencies: Python 3.13, numpy 2.5.3, pandas 3.0.5, lightgbm 4.7.0 (`final/requirements.txt`);
+scikit-learn only to rebuild the committed TF-IDF control counts (version not recorded);
 torch 2.11.0 + transformers 4.57.6 for the encoder only (`final/llm/requirements-encoder.txt`,
 `final/emb/llm_environment.json`). Full instructions and known limits: [`final/REPRODUCIBILITY.md`](final/REPRODUCIBILITY.md). Data: FAR-Trans from https://researchdata.gla.ac.uk/1658/ in `../Data FAR-Trans`, course package in
 `../FAR_Trans_AVITO_Final` (neither is committed). Run environment of the official AVITO run: Python 3.13.18,
@@ -70,7 +72,7 @@ Retraining from scratch (model already committed): `build_cache.py`, then
 | `emb/`, `llm/encode_assets.py` | LLM asset encoder: texts, vectors, manifest |
 | `outputs/predictions.csv`, `outputs/avito/`, `final_config.json`, `gbm_final_*.txt` | **Submitted artefacts** and AVITO metrics |
 | `outputs/gbm_ctrl_*`, `gbm_none_*`, `outputs/avito/ctrl.csv`, `none.csv` | Report-only controls (TF-IDF, no text) |
-| `report/` | AVITO paper (PDF) and its build script |
+| `report/` | Team AVITO paper (PDF), supplementary appendix (PDF) and their HTML sources |
 
 ## 5. What is NOT the final submission
 
@@ -79,8 +81,8 @@ Retraining from scratch (model already committed): `build_cache.py`, then
 | `members/kutranov/hw1`, `hw2`, `hw3` | Kutranov's individual homework for Sessions 1–3. Development studies, cited in the paper |
 | `members/kutranov/final_avito` | Earlier copy (10 Dec) of the AVITO final run in Kutranov's member folder; `final/` is the current version |
 | `Sparse_Signals_AVITO_submission/` | Snapshot of the same submission uploaded on 10 Dec (same `predictions.csv`); `final/` is the current version |
-| `members/kranina/hw2`, `hw3`, `final_ppr` | Kranina's studies: attribute-inference Item Encoder; PPR candidate generator with Qwen edges (paper section 3.3) |
-| `members/kodzaeva/`, `members/kodzaeva/final_cf` | Kodzaeva's studies: LLM history re-weighting User Encoder, incl. its own official AVITO-1,000 comparison C/D (paper section 3.3) |
+| `members/kranina/hw2`, `hw3`, `final_ppr` | Kranina's studies: attribute-inference Item Encoder; PPR candidate generator with Qwen edges (paper section 5) |
+| `members/kodzaeva/`, `members/kodzaeva/final_cf` | Kodzaeva's studies: LLM history re-weighting User Encoder, incl. its own official AVITO-1,000 comparison C/D (paper section 4) |
 
 Only Kodzaeva's C/D comparison was also run on the official AVITO set (as an individual study, not as the team submission); the other studies are development evidence.
 

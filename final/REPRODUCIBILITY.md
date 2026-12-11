@@ -81,6 +81,8 @@ the scripts of the course package; the Ranker ran on the course server (RTX 3080
   floating-point operations can swap near-tied items. Observed once: the earlier development run on the FKN package
   scored 0.07265 on macOS arm64 and 0.07247 when regenerated on Linux x86_64. The official AVITO file was generated
   and regenerated on Linux x86_64 only.
+- **scikit-learn is needed only to rebuild `emb/tfidf_counts.npz`** (`text.py`, `CountVectorizer`), the input of the report-only TF-IDF
+  control. The counts are committed; the scikit-learn version used to build them was not recorded.
 - **Not committed:** FAR-Trans data, the course package, the feature cache, development-cutoff models, raw Ranker
   generations (16 MB), AI-session logs.
 - **Teammates' studies** (`members/kranina/final_ppr`, `members/kodzaeva/final_cf`) are documented in their own

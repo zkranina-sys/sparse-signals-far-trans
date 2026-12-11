@@ -42,7 +42,7 @@ LightGBM lambdarank (300 деревьев, 63 листа, lr 0.06, seed 0, де�
 | `outputs/final_config.json` | замороженная конфигурация |
 | `outputs/avito/` | предсказания, контроли и метрики прогона AVITO |
 | `outputs/avito/baseline_predictions.csv` | предсказания бейзлайнов курса на тех же 1 000 пользователях, 80 000 строк (8 методов × 10 000): `popularity`, `cbf`, `latest_buy`, `latest_buy_or_sell`, `latest_original_text_fill`, `latest_llm_encoder_fill` (LLM Encoder курса), `candidate_order_first10`, `llmrank` (LLM Ranker курса). Получены скриптами курса, не нашим кодом; оценка одного метода: `avito_final_evaluate.py --predictions outputs/avito/baseline_predictions.csv --method llmrank` |
-| `report/` | статья AVITO (PDF) и скрипт её сборки |
+| `report/` | командная статья AVITO (PDF), отдельное приложение `Sparse_Signals_AVITO_Appendix_EN.pdf` (59 входных полей, пример работы энкодера) и исходники HTML; сборка: `google-chrome --headless --no-pdf-header-footer --print-to-pdf=out.pdf Sparse_Signals_AVITO_Final_Report_EN.html` |
 | `REPRODUCIBILITY.md`, `verify.py`, `requirements.txt` | что и как воспроизводится, проверка хэшей, версии пакетов |
 | `llm/requirements-encoder.txt`, `emb/llm_environment.json` | окружение прогона энкодера Qwen |
 
