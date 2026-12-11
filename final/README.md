@@ -41,6 +41,7 @@ LightGBM lambdarank (300 деревьев, 63 листа, lr 0.06, seed 0, де�
 | `outputs/gbm_final_2021-09-01.txt` | финальная модель; `gbm_ctrl_*`, `gbm_none_*` — контроли (TF-IDF, без текста) |
 | `outputs/final_config.json` | замороженная конфигурация |
 | `outputs/avito/` | предсказания, контроли и метрики прогона AVITO |
+| `outputs/avito/baseline_predictions.csv` | предсказания бейзлайнов курса на тех же 1 000 пользователях, 80 000 строк (8 методов × 10 000): `popularity`, `cbf`, `latest_buy`, `latest_buy_or_sell`, `latest_original_text_fill`, `latest_llm_encoder_fill` (LLM Encoder курса), `candidate_order_first10`, `llmrank` (LLM Ranker курса). Получены скриптами курса, не нашим кодом; оценка одного метода: `avito_final_evaluate.py --predictions outputs/avito/baseline_predictions.csv --method llmrank` |
 | `report/` | статья AVITO (PDF) и скрипт её сборки |
 
 ## Запуск (Python 3.10+, numpy, pandas, lightgbm 4.7)
